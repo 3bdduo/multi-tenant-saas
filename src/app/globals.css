@@ -537,14 +537,14 @@ img {
 }
 
 /* Soft pulse of light behind a primary action or the assistant orb.
-   A spread-out box shadow rather than a scaled ring, so it grows evenly
-   around a wide pill and around a circle. Paint only: no reflow. */
+   A crisp spread-out box shadow rather than a scaled element, so it pings
+   evenly around a wide pill and around a circle. Paint only: no reflow. */
 @keyframes nabd-halo-beat {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.55); }
-  9%   { box-shadow: 0 0 0 12px rgba(var(--color-primary-rgb), 0); }
-  14%  { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.36); }
-  23%  { box-shadow: 0 0 0 18px rgba(var(--color-primary-rgb), 0); }
-  100% { box-shadow: 0 0 0 18px rgba(var(--color-primary-rgb), 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.85); }
+  9%   { box-shadow: 0 0 0 10px rgba(var(--color-primary-rgb), 0); }
+  14%  { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.6); }
+  23%  { box-shadow: 0 0 0 14px rgba(var(--color-primary-rgb), 0); }
+  100% { box-shadow: 0 0 0 14px rgba(var(--color-primary-rgb), 0); }
 }
 .nabd-halo {
   position: absolute;
