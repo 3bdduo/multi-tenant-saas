@@ -295,7 +295,8 @@ export function DashboardShell({
                 {/* Active indicator — inset-inline-end so it's always on the outer edge in RTL/LTR */}
                 {active && (
                   <span
-                    className="absolute top-1/2 -translate-y-1/2 h-5 w-1 rounded-s-full bg-primary"
+                    data-motion-watch="rail"
+                    className="nabd-rail absolute top-1/2 -translate-y-1/2 h-5 w-1 rounded-s-full bg-primary"
                     style={{ insetInlineEnd: isCollapsed ? "0" : "4px" }}
                   />
                 )}
@@ -446,7 +447,8 @@ export function DashboardShell({
                       {item.label}
                       {active && (
                         <span
-                          className="absolute top-1/2 -translate-y-1/2 h-5 w-1 rounded-s-full bg-primary"
+                          data-motion-watch="rail"
+                    className="nabd-rail absolute top-1/2 -translate-y-1/2 h-5 w-1 rounded-s-full bg-primary"
                           style={{ insetInlineEnd: "4px" }}
                         />
                       )}

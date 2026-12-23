@@ -6,6 +6,7 @@ import { Preloader } from "@/components/Preloader";
 import { GlobalPreloader } from "@/components/GlobalPreloader";
 import { HeartbeatLoader } from "@/components/ui/HeartbeatLoader";
 import { AssistantFloatingButton } from "@/components/AssistantFloatingButton";
+import { MotionObserver } from "@/components/MotionObserver";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -59,6 +60,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <AuthProvider>
+          <MotionObserver />
           <GlobalPreloader />
           <HeartbeatLoader />
           <AssistantFloatingButton />

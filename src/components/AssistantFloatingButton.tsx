@@ -32,6 +32,12 @@ export function AssistantFloatingButton() {
           zIndex: 999999,
         }}
       >
+        <span
+          aria-hidden="true"
+          data-motion-watch="halo"
+          className="nabd-halo"
+          style={{ borderColor: "var(--color-primary)" }}
+        />
         <IconChat className="w-6 h-6" />
       </button>
 

@@ -498,6 +498,98 @@ img {
 .stagger > *:nth-child(n+9) { animation-delay: 0.6s; }
 
 /* ═══════════════════════════════════════════════
+   Motion language — one idea: the pulse.
+   A slow resting line, and once every --nabd-beat a double
+   beat (lub-dub) somewhere on the page. Everything here moves
+   transform, opacity or a stroke dash only, so nothing
+   reflows; <MotionObserver /> holds the beats still while an
+   element is off screen or the tab is in the background.
+   ═══════════════════════════════════════════════ */
+:root {
+  --nabd-beat: 5.2s;
+  --nabd-beat-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* The mark: the tile gives one beat while the signal runs the line. */
+@keyframes nabd-mark-beat {
+  0%   { transform: scale(1); }
+  5%   { transform: scale(1.07); }
+  10%  { transform: scale(1); }
+  15%  { transform: scale(1.045); }
+  20%  { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+.nabd-mark {
+  transform-origin: 50% 50%;
+  animation: nabd-mark-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
+}
+
+@keyframes nabd-trace {
+  0%   { stroke-dashoffset: 1.2; }
+  20%  { stroke-dashoffset: -1; }
+  100% { stroke-dashoffset: -1; }
+}
+.nabd-trace {
+  /* Parked before the start of the path, so a still mark shows a whole line. */
+  stroke-dashoffset: 1.2;
+  stroke-dasharray: 0.22 1.5;
+  animation: nabd-trace var(--nabd-beat) linear infinite;
+}
+
+/* Soft ring behind a primary action or the assistant orb. */
+@keyframes nabd-halo-beat {
+  0%   { opacity: 0.5;  transform: scale(1); }
+  9%   { opacity: 0;    transform: scale(1.055); }
+  14%  { opacity: 0.32; transform: scale(1); }
+  23%  { opacity: 0;    transform: scale(1.045); }
+  100% { opacity: 0;    transform: scale(1.045); }
+}
+.nabd-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: nabd-halo-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
+}
+
+/* Section eyebrow dash: the smallest pulse in the system. */
+@keyframes nabd-dash-beat {
+  0%   { transform: scaleX(1); }
+  6%   { transform: scaleX(1.5); }
+  12%  { transform: scaleX(1); }
+  17%  { transform: scaleX(1.28); }
+  23%  { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
+}
+.nabd-dash {
+  transform-origin: left center;
+  animation: nabd-dash-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
+}
+
+/* Active nav rail in the dashboard sidebars. */
+@keyframes nabd-rail-beat {
+  0%   { transform: translateY(-50%) scaleY(1); }
+  6%   { transform: translateY(-50%) scaleY(1.4); }
+  12%  { transform: translateY(-50%) scaleY(1); }
+  17%  { transform: translateY(-50%) scaleY(1.2); }
+  23%  { transform: translateY(-50%) scaleY(1); }
+  100% { transform: translateY(-50%) scaleY(1); }
+}
+.nabd-rail {
+  animation: nabd-rail-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
+}
+
+/* Off screen, or the tab is in the background: hold every beat still. */
+[data-motion-watch][data-motion="out"],
+[data-motion-watch][data-motion="out"] *,
+html[data-motion-page="hidden"] [data-motion-watch],
+html[data-motion-page="hidden"] [data-motion-watch] * {
+  animation-play-state: paused !important;
+}
+
+/* ═══════════════════════════════════════════════
    Utilities
    ═══════════════════════════════════════════════ */
 .scrollbar-hide {
@@ -526,4 +618,21 @@ img {
   border-color: var(--glass-border);
   -webkit-backdrop-filter: blur(var(--glass-blur));
   backdrop-filter: blur(var(--glass-blur));
+}
+
+/* ═══════════════════════════════════════════════
+   Reduced motion: the page is completely still.
+   Every loop above ends on its resting frame, so stopping
+   here leaves the plain, unanimated design.
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

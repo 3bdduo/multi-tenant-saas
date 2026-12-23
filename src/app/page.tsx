@@ -209,7 +209,8 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
     >
       <span
         aria-hidden="true"
-        className={`block h-0.5 w-5 rounded-full ${onDark ? "bg-on-deep-gold" : "bg-accent"}`}
+        data-motion-watch="dash"
+        className={`nabd-dash block h-0.5 w-5 rounded-full ${onDark ? "bg-on-deep-gold" : "bg-accent"}`}
       />
       {children}
     </span>
@@ -368,8 +369,14 @@ export default function LandingPage() {
               <div className="mt-[30px] flex flex-wrap items-center gap-3">
                 <Link
                   href="/clinics"
-                  className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-[15px] text-[15.5px] font-semibold text-surface transition-colors hover:bg-primary-hover"
+                  data-motion-watch="halo"
+                  className="relative inline-flex items-center justify-center rounded-full bg-primary px-6 py-[15px] text-[15.5px] font-semibold text-surface transition-colors hover:bg-primary-hover"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="nabd-halo"
+                    style={{ borderColor: "var(--color-primary)" }}
+                  />
                   استعراض العيادات وحجز كشف
                 </Link>
                 <Link
