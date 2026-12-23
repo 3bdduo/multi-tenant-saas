@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Logo } from "@/components/ui/Logo";
 
 interface FileViewerModalProps {
   file: {
@@ -50,33 +51,8 @@ export function FileViewerModal({ file, onClose }: FileViewerModalProps) {
       >
         {/* Header with Logos & Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border/60 bg-surface-raised/90 shrink-0">
-          {/* Brand Logos: ARC + Nabd */}
-          <div className="flex items-center gap-3 sm:gap-5">
-            {/* ARC Logo */}
-            <div className="flex items-center gap-2">
-              <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-full overflow-hidden border border-border/80 shadow-md bg-black/40">
-                <img
-                  src="/logo/arc-logo.webp"
-                  alt="ARC Logo"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <span className="font-display font-extrabold text-sm text-text-primary hidden sm:inline">
-                ARC
-              </span>
-            </div>
-
-            <div className="w-px h-6 bg-border/60"></div>
-
-            {/* Nabd Logo */}
-            <div className="flex items-center gap-2">
-              <img
-                src="/images/nabd-logo-sm.webp"
-                alt="شعار نبض"
-                className="h-8 sm:h-9 w-auto rounded-lg object-cover shadow-sm border border-border/40"
-              />
-            </div>
-          </div>
+          {/* Brand lockup */}
+          <Logo size="sm" />
 
           {/* Document Title / Details */}
           <div className="hidden md:flex flex-col items-center">
@@ -182,7 +158,7 @@ export function FileViewerModal({ file, onClose }: FileViewerModalProps) {
             {file.subtitle && <span className="text-text-muted">({file.subtitle})</span>}
           </div>
           <span className="text-[11px] shrink-0 font-medium">
-            منظومة نبض الطبية - مجتمع ARC
+            منظومة نبض الطبية
           </span>
         </div>
       </div>

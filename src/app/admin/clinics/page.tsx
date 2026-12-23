@@ -41,7 +41,6 @@ export default function AdminClinicsPage() {
             
             <div className="mt-4 pt-3 border-t border-border/50 text-xs font-bold text-accent flex justify-end items-center gap-1 group">
               عرض التفاصيل
-              <span className="group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1">→</span>
             </div>
           </Card>
         </Link>

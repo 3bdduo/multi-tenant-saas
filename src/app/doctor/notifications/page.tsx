@@ -560,7 +560,7 @@ function DoctorNotificationsContent() {
                       href="/login"
                       className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-danger text-surface font-bold text-xs hover:bg-danger/90 transition-colors"
                     >
-                      تسجيل الدخول مرة أخرى ←
+                      تسجيل الدخول مرة أخرى
                     </Link>
                   )}
                 </div>
@@ -660,7 +660,7 @@ function DoctorNotificationsContent() {
                           <p className="text-sm font-bold text-text-primary mt-1">{n.title}</p>
                           <p className="text-xs sm:text-sm text-text-secondary mt-1 leading-relaxed whitespace-pre-wrap">{n.message}</p>
                         </div>
-                        <span className="text-xs font-bold text-primary shrink-0 self-center">فتح ←</span>
+                        <span className="text-xs font-bold text-primary shrink-0 self-center">فتح</span>
                       </Link>
                     ) : n.surgeryBookingId ? (
                       // إشعار طلب حجز عملية جديد (من النظام) — رابط بس، مفيش تعديل/حذف
@@ -680,7 +680,7 @@ function DoctorNotificationsContent() {
                           <p className="text-sm font-bold text-text-primary mt-1">{n.title}</p>
                           <p className="text-xs sm:text-sm text-text-secondary mt-1 leading-relaxed whitespace-pre-wrap">{n.message}</p>
                         </div>
-                        <span className="text-xs font-bold text-primary shrink-0 self-center">فتح ←</span>
+                        <span className="text-xs font-bold text-primary shrink-0 self-center">فتح</span>
                       </Link>
                     ) : (
                       // View Mode
@@ -763,7 +763,7 @@ function DoctorNotificationsContent() {
                       href="/login"
                       className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-danger text-surface font-bold text-xs hover:bg-danger/90 transition-colors"
                     >
-                      تسجيل الدخول مرة أخرى للمتابعة ←
+                      تسجيل الدخول مرة أخرى للمتابعة
                     </Link>
                   )}
                 </div>

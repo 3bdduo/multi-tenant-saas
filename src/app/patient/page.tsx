@@ -261,7 +261,7 @@ export default function PatientHomePage() {
           </h2>
           <Link href="/patient/appointments">
             <span className="text-xs font-bold text-primary hover:underline cursor-pointer">
-              إدارة الحجوزات ←
+              إدارة الحجوزات
             </span>
           </Link>
         </div>
@@ -438,7 +438,7 @@ export default function PatientHomePage() {
                             size="sm"
                             className="w-full justify-center font-bold shadow-glow-cyan text-xs"
                           >
-                            اختيار وحجز كشف ←
+                            اختيار وحجز كشف
                           </Button>
                         </Link>
                       </div>
@@ -452,7 +452,7 @@ export default function PatientHomePage() {
             <div className="p-4 border-t border-border/60 bg-surface-raised/40 flex justify-between items-center">
               <Link href="/clinics" onClick={() => setShowDoctorsModal(false)}>
                 <Button variant="ghost" size="sm" className="text-xs text-primary font-bold">
-                  تصفح صفحة العيادات الكاملة ↗
+                  تصفح صفحة العيادات الكاملة
                 </Button>
               </Link>
               <Button

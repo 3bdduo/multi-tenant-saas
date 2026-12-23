@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
       <Card glass vibrant className="w-full max-w-md animate-scale-in-slow p-8 border-accent/30 shadow-2xl shadow-accent/10">
         <div className="flex flex-col items-center text-center">
           <div className="mb-4">
-            <Logo size="lg" href={null} />
+            <Logo size="lg" />
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-bold text-accent mb-2">
             <span>بوابة الإدارة والمشرفين</span>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Landing page — cream / light green / deep green
@@ -18,90 +19,44 @@ const SPECIALTIES = [
     title: "باطنة وجهاز هضمي",
     desc: "تشخيص وعلاج الأمراض الباطنية والمزمنة ومتابعة السكري والضغط",
     tag: "الأكثر طلباً",
-    icon: <path d="M3 12h4l2-4 3 8 2-4h7" />,
   },
   {
     title: "طب الأطفال وحديثي الولادة",
     desc: "رعاية شاملة لصحة الطفل، جداول التطعيمات، ومتابعة النمو البدني",
     tag: "رعاية وقائية",
-    icon: (
-      <>
-        <circle cx="12" cy="8" r="3" />
-        <path d="M6.5 20c0-3 2.5-5.5 5.5-5.5S17.5 17 17.5 20" />
-      </>
-    ),
   },
   {
     title: "أمراض القلب والأوعية",
     desc: "فحوصات تخطيط القلب، قياس الإجهاد، ومتابعة صحة الشرايين وضغط الدم",
     tag: "استشاريون معتمدون",
-    icon: <path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.6c0 5-7 9.4-7 9.4z" />,
   },
   {
     title: "جراحة العظام والمفاصل",
-    desc: "علاج آلام المفاصل والعمود الفقري وإصابات الملاعب والكسور والتأهيل",
-    tag: "متاح الآن",
-    icon: (
-      <>
-        <path d="M4.5 6.5 6.5 4.5l3 3-2 2 5 5 2-2 3 3-2 2" />
-        <circle cx="18" cy="6" r="1.6" />
-        <circle cx="6" cy="18" r="1.6" />
-      </>
-    ),
-  },
-  {
-    title: "طب وجراحة العيون",
-    desc: "فحص قاع العين، قياس النظر، تصحيح الإبصار بالليزر، وعلاج المياه البيضاء",
-    tag: "تقنيات حديثة",
-    icon: (
-      <>
-        <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z" />
-        <circle cx="12" cy="12" r="2.4" />
-      </>
-    ),
+    desc: "علاج الكسور وإصابات الملاعب، وتركيب المفاصل الصناعية وتأهيل الحركة",
+    tag: "تدخل جراحي دقيق",
   },
   {
     title: "طب وجراحة الأسنان",
     desc: "علاج الجذور، زراعة الأسنان، تقويم الفكين، وجلسات التنظيف والتبييض",
     tag: "عناية متكاملة",
-    icon: (
-      <path d="M7 3.5c-2 0-3.5 1.6-3.5 3.6 0 3 1.2 4 1.6 6.3.3 1.8.4 4.4 1.5 4.4 1.1 0 1-3.5 2.4-3.5s1.3 3.5 2.4 3.5c1.1 0 1.2-2.6 1.5-4.4.4-2.3 1.6-3.3 1.6-6.3 0-2-1.5-3.6-3.5-3.6-1.2 0-1.5.5-2 .5s-.8-.5-2-.5z" />
-    ),
   },
   {
     title: "المخ والأعصاب",
     desc: "تشخيص وعلاج الصداع المزمن، اضطرابات النوم، والاعتلال العصبي الحركي",
     tag: "فحوصات دقيقة",
-    icon: (
-      <>
-        <path d="M12 5.5a3.5 3.5 0 0 1 3.5 3.5c0 1 .5 1.5 1.2 2 .9.6 1.3 1.4 1.3 2.5 0 2-1.6 3.5-3.6 3.5h-4.8C7.6 17 6 15.5 6 13.5c0-1.1.4-1.9 1.3-2.5.7-.5 1.2-1 1.2-2A3.5 3.5 0 0 1 12 5.5z" />
-        <path d="M12 5.5V3" />
-      </>
-    ),
   },
   {
     title: "النساء والولادة",
     desc: "متابعة دورية للحمل، رعاية ما قبل الولادة، وفحوصات السونار رباعي الأبعاد",
     tag: "رعاية مستمرة",
-    icon: (
-      <>
-        <circle cx="12" cy="8" r="3.6" />
-        <path d="M12 11.6v7.4M9 16.5h6" />
-      </>
-    ),
   },
 ];
 
-const TRUST_BAR = [
-  { value: "24/7", label: "استجابة طبية" },
-  { value: "256-bit", label: "تشفير البيانات" },
-  { value: "QR", label: "روشتات موثقة" },
-  { value: "HIPAA", label: "معايير عالمية" },
-];
+
 
 const PORTALS = [
   {
-    pill: "استجابة فورية 24/7",
+    pill: "استجابة فورية",
     title: "الطوارئ وبلاغات الحالات الحرجة",
     desc: "أرسل تقرير حالة طارئة عاجل للمستشفيات مع الموقع والتفاصيل الحيوية، أو تابع حالة بلاغك السابقة برمز التتبع.",
     links: [
@@ -139,28 +94,25 @@ const PORTALS = [
   },
 ];
 
-const INFRASTRUCTURE = [
+const INFRASTRUCTURE: { num: string; tag?: string; title: string; desc: string }[] = [
   {
     num: "01",
-    tag: "معايير HIPAA",
     title: "السجل الطبي الموحد",
-    desc: "ملف صحي رقمي مشفر يرافق المريض في كافة المنشآت الطبية، مسجلاً الفحوصات والتشخيصات والحساسية الدوائية لضمان سلامة العلاج.",
+    desc: "ملف صحي رقمي يرافق المريض في كافة المنشآت الطبية، مسجلاً الفحوصات والتشخيصات والحساسية الدوائية لضمان سلامة العلاج.",
   },
   {
     num: "02",
     tag: "تحديث لحظي",
     title: "إدارة الانتظار والكشف الذكي",
-    desc: "نظام جدولة لحظي للمواعيد مع مؤشرات انتظار ديناميكية، تحديثات دور الكشف، وإشعار المريض قبل موعده لتقليص زمن الانتظار بنسبة 60%.",
+    desc: "نظام جدولة لحظي للمواعيد مع مؤشرات انتظار ديناميكية، تحديثات دور الكشف، وإشعار المريض قبل موعده لتقليص زمن الانتظار.",
   },
   {
     num: "03",
-    tag: "موثقة برمز QR",
-    title: "الروشتة والتقارير الرقمية المعتمدة",
-    desc: "إصدار وصفات دوائية واضحة مشفرة برمز QR تمنع الأخطاء الدوائية وتسهل صرف العلاج مع أرشيف فوري لكل الاستشارات السابقة.",
+    title: "الروشتة والتقارير الرقمية",
+    desc: "إصدار وصفات دوائية واضحة تمنع الأخطاء الدوائية وتسهل صرف العلاج مع أرشيف فوري لكل الاستشارات السابقة.",
   },
   {
     num: "04",
-    tag: "استجابة أقل من 3 دقائق",
     title: "منظومة الطوارئ والفرز الطبي",
     desc: "بروتوكول تصنيف طبي عاجل لحالات الحوادث والإسعاف مع رمز تتبع لحظي وإشعار استباقي للمستشفى المستقبِل لتجهيز غرفة الطوارئ.",
   },
@@ -172,11 +124,11 @@ const INFRASTRUCTURE = [
   },
   {
     num: "06",
-    tag: "تشفير 256-bit",
     title: "حماية الخصوصية وتشفير البيانات الطبية",
-    desc: "تشفير سحابي 256-bit وصلاحيات وصول دقيقة حسب الدور الطبي، تضمن سرية المعلومات الصحية للمريض وفق أعلى الممارسات العالمية.",
+    desc: "تشفير البيانات وصلاحيات وصول دقيقة حسب الدور الطبي، تضمن سرية المعلومات الصحية للمريض.",
   },
 ];
+
 
 const PATIENT_STEPS = [
   {
@@ -204,54 +156,10 @@ const PROVIDER_STEPS = [
   },
   {
     title: "أدر الكشوفات والسجلات",
-    desc: "استقبل المرضى، أصدر الروشتات الإلكترونية برمز QR، وتابع تقارير أداء العيادة وحالات الطوارئ المحولة.",
+    desc: "استقبل المرضى، أصدر الروشتات الإلكترونية، وتابع تقارير أداء العيادة وحالات الطوارئ المحولة.",
   },
 ];
 
-const TRUST_POINTS = [
-  {
-    title: "سرية السجلات الطبية",
-    desc: "تشفير كامل وحماية لبيانات المريض",
-    icon: (
-      <>
-        <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
-        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
-      </>
-    ),
-  },
-  {
-    title: "كوادر طبية معتمدة",
-    desc: "أطباء واستشاريون مرخصون رسمياً",
-    icon: (
-      <>
-        <circle cx="12" cy="9" r="4" />
-        <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" />
-      </>
-    ),
-  },
-  {
-    title: "استجابة سريعة 24/7",
-    desc: "نظام استغاثة وطوارئ دائم الجاهزية",
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 7.5V12l3 2" />
-      </>
-    ),
-  },
-  {
-    title: "روشتات معتمدة بـ QR",
-    desc: "سهولة الصرف والتحقق الرقمي",
-    icon: (
-      <>
-        <rect x="4" y="4" width="6" height="6" rx="1" />
-        <rect x="14" y="4" width="6" height="6" rx="1" />
-        <rect x="4" y="14" width="6" height="6" rx="1" />
-        <path d="M14 14h3v3h-3zM19 19h1.5" />
-      </>
-    ),
-  },
-];
 
 const FAQS = [
   {
@@ -260,7 +168,7 @@ const FAQS = [
   },
   {
     q: "هل بياناتي وسجلاتي الطبية مشفرة ومحمية؟",
-    a: "تُحفظ السجلات الطبية بتشفير 256-bit مع صلاحيات وصول محددة حسب الدور الطبي، ولا يصل إلى الملف إلا الطبيب المعالج والجهة المرخصة.",
+    a: "تُحفظ السجلات الطبية مع صلاحيات وصول محددة حسب الدور الطبي، ولا يصل إلى الملف إلا الطبيب المعالج والجهة المرخصة.",
   },
   {
     q: "كيف تعمل خدمة متابعة الطوارئ؟",
@@ -329,50 +237,6 @@ function SectionHead({
   );
 }
 
-function IconBox({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="mb-4 grid h-[42px] w-[42px] place-items-center rounded-xl bg-band text-primary">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {children}
-      </svg>
-    </span>
-  );
-}
-
-function Brand({ size = "md" }: { size?: "sm" | "md" }) {
-  const mark = size === "sm" ? "h-8 w-8" : "h-[38px] w-[38px]";
-  return (
-    <span className="flex items-center gap-2.5">
-      <span className={`grid ${mark} place-items-center rounded-xl bg-primary text-band`}>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M3 12h3.5l2-5 3 10 2.5-5H21" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-[1.1]">
-        <strong className="font-display text-[19px] font-extrabold text-text-primary">نبض</strong>
-        <span className="text-[11px] text-text-muted">Nabd</span>
-      </span>
-    </span>
-  );
-}
 
 function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -381,9 +245,6 @@ function ArrowLink({ href, children }: { href: string; children: React.ReactNode
       className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-primary"
     >
       {children}
-      <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-1">
-        ←
-      </span>
     </Link>
   );
 }
@@ -403,7 +264,7 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 border-b border-[#EDE6D5] bg-bg/95 backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-7 px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label="نبض — الصفحة الرئيسية">
-            <Brand />
+            <Logo size="md" />
           </Link>
 
           <nav className="ms-2 hidden items-center gap-[17px] text-[14px] text-text-secondary xl:flex">
@@ -526,66 +387,7 @@ export default function LandingPage() {
                 className="h-[360px] w-full rounded-[24px] border border-[#E4DCC9] object-cover sm:h-[452px]"
                 style={{ objectPosition: "42% 32%" }}
               />
-
-              <div className="mt-6 w-full max-w-[300px] rounded-[18px] border border-[#E4DCC9] bg-surface p-[15px_15px_13px] shadow-[0_16px_34px_-26px_rgba(18,53,40,0.45)] sm:mt-0 sm:absolute sm:bottom-[-38px] sm:left-[-38px] sm:w-[258px]">
-                <div className="mb-3 flex items-baseline justify-between border-b border-[#EDE6D5] pb-3">
-                  <strong className="font-display text-[15px] text-text-primary">مواعيد اليوم</strong>
-                  <span className="text-[11.5px] text-text-muted">عرض الكل</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 py-[5px]">
-                  <span className="flex flex-col">
-                    <b className="text-[13px] font-semibold text-text-primary">د. يوسف حسان</b>
-                    <small className="text-[11.5px] text-text-muted">باطنة — كشف</small>
-                  </span>
-                  <time className="text-[12px] font-semibold text-primary">09:30 ص</time>
-                </div>
-                <div className="flex items-center justify-between gap-2 py-[5px]">
-                  <span className="flex flex-col">
-                    <b className="text-[13px] font-semibold text-text-primary">د. سارة منصور</b>
-                    <small className="text-[11.5px] text-text-muted">أطفال — متابعة</small>
-                  </span>
-                  <time className="text-[12px] font-semibold text-primary">10:15 ص</time>
-                </div>
-                <div className="flex items-center justify-between gap-2 py-[5px]">
-                  <span className="flex flex-col">
-                    <b className="text-[13px] font-semibold text-text-primary">د. أحمد فتحي</b>
-                    <small className="text-[11.5px] text-text-muted">أسنان — كشف</small>
-                  </span>
-                  <time className="text-[12px] font-semibold text-primary">11:00 ص</time>
-                </div>
-                <div className="mt-3 flex gap-2.5 border-t border-[#EDE6D5] pt-3">
-                  <span className="flex-1 rounded-[10px] bg-band px-2.5 py-2 text-center">
-                    <b className="block font-display text-[16px] text-deep">12</b>
-                    <span className="text-[11px] text-text-muted">مريض اليوم</span>
-                  </span>
-                  <span className="flex-1 rounded-[10px] bg-band px-2.5 py-2 text-center">
-                    <b className="block font-display text-[16px] text-deep">3</b>
-                    <span className="text-[11px] text-text-muted">في الانتظار</span>
-                  </span>
-                </div>
-              </div>
             </div>
-          </div>
-        </section>
-
-        {/* ── Trust bar ── */}
-        <section className="border-y border-[#D6E3C8] bg-band" aria-label="مؤشرات المنصة">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-            {TRUST_BAR.map((item, i) => (
-              <div
-                key={item.label}
-                className={`px-5 py-[26px] text-center ${
-                  i % 2 !== 0 ? "border-s border-[#D6E3C8]" : ""
-                } ${i >= 2 ? "border-t border-[#D6E3C8] lg:border-t-0" : ""} ${
-                  i > 0 ? "lg:border-s lg:border-[#D6E3C8]" : ""
-                }`}
-              >
-                <b className="block font-display text-[26px] font-bold leading-[1.3] text-deep">
-                  {item.value}
-                </b>
-                <span className="text-[14px] text-[#47594E]">{item.label}</span>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -605,7 +407,6 @@ export default function LandingPage() {
                   key={spec.title}
                   className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
                 >
-                  <IconBox>{spec.icon}</IconBox>
                   <span className="mb-2 block text-[12.5px] font-semibold text-accent">{spec.tag}</span>
                   <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{spec.title}</h3>
                   <p className="text-[15px] leading-[1.85] text-text-muted">{spec.desc}</p>
@@ -681,7 +482,9 @@ export default function LandingPage() {
                 >
                   <div className="mb-3.5 flex items-center justify-between">
                     <span className="font-display text-[13px] font-bold text-accent">{item.num}</span>
-                    <span className="text-[12.5px] font-semibold text-accent">{item.tag}</span>
+                    {item.tag && (
+                      <span className="text-[12.5px] font-semibold text-accent">{item.tag}</span>
+                    )}
                   </div>
                   <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{item.title}</h3>
                   <p className="text-[15px] leading-[1.85] text-text-muted">{item.desc}</p>
@@ -820,38 +623,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── Trust points ── */}
-        <section className="py-[92px]" aria-label="معايير الأمان والجودة الصحية">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-            {TRUST_POINTS.map((point, i) => (
-              <div
-                key={point.title}
-                className={`px-6 py-1 text-center ${
-                  i > 0 ? "lg:border-s lg:border-[#E4DCC9]" : ""
-                } ${i % 2 === 1 ? "border-s border-[#E4DCC9] lg:border-s" : ""}`}
-              >
-                <span className="mx-auto mb-3.5 grid h-[42px] w-[42px] place-items-center rounded-xl bg-[#F4EEDF] text-primary">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {point.icon}
-                  </svg>
-                </span>
-                <h3 className="mb-1 text-[17px] font-bold leading-[1.6] text-text-primary">{point.title}</h3>
-                <p className="text-[14px] leading-[1.8] text-text-muted">{point.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ── FAQ ── */}
         <section id="faq" className="bg-[#F4EEDF] py-[92px]">
           <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-4 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-16 lg:px-8">
@@ -909,21 +680,17 @@ export default function LandingPage() {
       </main>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-[#E4DCC9] bg-[#F4EEDF] pt-[72px]">
+      <footer className="border-t border-[#E4DCC9] bg-[#F4EEDF] pt-[72px] pb-[88px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <div>
               <Link href="/" aria-label="نبض — الصفحة الرئيسية">
-                <Brand />
+                <Logo size="md" />
               </Link>
               <p className="mt-4 max-w-[340px] text-[14.5px] leading-[1.9] text-text-muted">
                 نبض (Nabd) — منظومة سحابية للرعاية الصحية، تجمع المرضى والأطباء والمستشفيات
                 لإدارة المواعيد والسجلات الطبية وشبكات الطوارئ بكفاءة وأمان.
               </p>
-              <span className="mt-[18px] inline-flex items-center gap-2 rounded-full border border-[#D3E2C3] bg-band px-3 py-1.5 text-[13px] text-primary">
-                <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-primary" />
-                جميع الأنظمة الطبية تعمل بكفاءة
-              </span>
             </div>
 
             <div>

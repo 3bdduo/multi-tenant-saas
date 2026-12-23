@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IMAGE_MANIFEST } from "@/lib/assetManifest";
+import { Logo } from "@/components/ui/Logo";
 
 // Was 1800ms fixed + a 400ms exit fade = ~2.2s of guaranteed waiting on every
 // first visit, no matter how fast assets actually loaded. Now: wait for the
@@ -106,44 +107,10 @@ export function Preloader({ children }: { children: React.ReactNode }) {
           }`}
         >
           <div className="flex flex-col items-center gap-5">
-            <div className="flex items-center gap-6">
-              <div className="flex flex-col items-center gap-3">
-                <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-[#E4DCC9] bg-surface shadow-[0_16px_34px_-26px_rgba(18,53,40,0.45)]">
-                  <img
-                    src="/images/nabd-logo.webp"
-                    alt="شعار نبض"
-                    className="h-full w-full select-none object-cover"
-                  />
-                </span>
-                <span className="text-center">
-                  <strong className="block font-display text-xl font-extrabold text-text-primary">
-                    نبض
-                  </strong>
-                  <span className="text-[11px] text-text-muted">Nabd</span>
-                </span>
-              </div>
-
-              <span aria-hidden="true" className="h-16 w-px bg-[#E4DCC9]" />
-
-              <div className="flex flex-col items-center gap-3">
-                <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-[#E4DCC9] bg-surface">
-                  <img
-                    src="/logo/arc-logo.webp"
-                    alt="شعار ARC"
-                    className="h-full w-full select-none rounded-full object-cover"
-                  />
-                </span>
-                <span className="text-center">
-                  <strong className="block font-display text-base font-bold text-text-primary">
-                    ARC
-                  </strong>
-                  <span className="text-[11px] text-text-muted">Community</span>
-                </span>
-              </div>
-            </div>
+            <Logo size="xl" />
 
             <p className="text-center text-[13.5px] text-text-muted">
-              مجتمع ARC يُقدّم لكم منصة نبض لإدارة العيادات الطبية
+              منصة نبض لإدارة العيادات الطبية
             </p>
 
             <div className="h-1.5 w-56 overflow-hidden rounded-full bg-band sm:w-72">

@@ -583,7 +583,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
                       className="font-bold shrink-0 text-xs self-end sm:self-center"
                       onClick={() => router.push("/patient/appointments")}
                     >
-                      عرض مواعيدي ←
+                      عرض مواعيدي
                     </Button>
                   </div>
                 </div>

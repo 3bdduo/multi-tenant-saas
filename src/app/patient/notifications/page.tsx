@@ -252,7 +252,7 @@ export default function PatientNotificationsPage() {
             href="/login"
             className="px-3.5 py-1.5 rounded-xl bg-danger text-surface font-bold text-xs hover:bg-danger/90 transition-colors shrink-0"
           >
-            تسجيل الدخول ←
+            تسجيل الدخول
           </Link>
         </div>
       )}
@@ -365,7 +365,7 @@ export default function PatientNotificationsPage() {
                   {/* Read button */}
                   <div className="flex items-center gap-2 justify-end shrink-0 pt-2 sm:pt-0 border-t border-border/40 sm:border-0">
                     <span className="px-3.5 py-1.5 rounded-xl border border-border/60 bg-surface text-text-primary text-xs font-bold group-hover:border-primary group-hover:text-primary group-hover:shadow-sm transition-all duration-200 whitespace-nowrap">
-                      عرض التفاصيل ←
+                      عرض التفاصيل
                     </span>
                   </div>
                 </div>

@@ -866,7 +866,7 @@ export default function DoctorClinicPage() {
                 {form._id ? (
                   <Link href={`/clinics/${form._id}`} target="_blank">
                     <Button variant="vibrant" size="lg" className="font-bold shadow-glow-cyan">
-                      فتح صفحة الحجز العامة ↗
+                      فتح صفحة الحجز العامة
                     </Button>
                   </Link>
                 ) : (

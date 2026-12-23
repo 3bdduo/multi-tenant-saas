@@ -360,7 +360,7 @@ export default function PatientRecordsPage() {
             {myDoctors.length === 0 ? (
               <div className="mt-4 p-4 rounded-2xl bg-warning/10 border border-warning/20 text-text-primary text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <p>
-                  ️ لم تقم بحجز موعد مع أي طبيب بعد. يمكنك إرسال المستندات لطبيبك المعالج بمجرد حجز موعد كشف لديه.
+                  لم تقم بحجز موعد مع أي طبيب بعد. يمكنك إرسال المستندات لطبيبك المعالج بمجرد حجز موعد كشف لديه.
                 </p>
                 <Link href="/patient/appointments">
                   <Button size="sm" variant="vibrant" className="whitespace-nowrap font-bold">

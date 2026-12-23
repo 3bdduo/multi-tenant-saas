@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
       <Card glass vibrant className="w-full max-w-md animate-scale-in-slow p-8 border-primary/20 shadow-2xl">
         <div className="flex flex-col items-center text-center mb-6">
           <div className="mb-4">
-            <Logo size="lg" href={null} />
+            <Logo size="lg" />
           </div>
           <h1 className="font-display text-2xl font-extrabold text-text-primary">
             استعادة كلمة المرور

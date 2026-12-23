@@ -125,7 +125,7 @@ export function HospitalRegisterForm() {
       <Card glass vibrant className="w-full max-w-xl animate-scale-in-slow p-5 sm:p-8 border-primary/25 shadow-md">
         <div className="flex flex-col items-center text-center">
           <div className="mb-4">
-            <Logo size="lg" href={null} />
+            <Logo size="lg" />
           </div>
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-secondary">

@@ -45,15 +45,6 @@ export default function RootLayout({
       dir="rtl"
       className={`${plex.variable} ${cairo.variable}`}
     >
-      <head>
-        {/* Preload critical lightweight above-the-fold logo */}
-        <link
-          rel="preload"
-          as="image"
-          href="/images/nabd-logo-sm.webp"
-          type="image/webp"
-        />
-      </head>
       <body className="font-body antialiased">
         <AuthProvider>
           <GlobalPreloader />
