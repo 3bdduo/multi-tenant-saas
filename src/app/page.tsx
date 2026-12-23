@@ -372,11 +372,7 @@ export default function LandingPage() {
                   data-motion-watch="halo"
                   className="relative inline-flex items-center justify-center rounded-full bg-primary px-6 py-[15px] text-[15.5px] font-semibold text-surface transition-colors hover:bg-primary-hover"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="nabd-halo"
-                    style={{ borderColor: "var(--color-primary)" }}
-                  />
+                  <span aria-hidden="true" className="nabd-halo" />
                   استعراض العيادات وحجز كشف
                 </Link>
                 <Link

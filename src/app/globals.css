@@ -536,21 +536,22 @@ img {
   animation: nabd-trace var(--nabd-beat) linear infinite;
 }
 
-/* Soft ring behind a primary action or the assistant orb. */
+/* Soft pulse of light behind a primary action or the assistant orb.
+   A spread-out box shadow rather than a scaled ring, so it grows evenly
+   around a wide pill and around a circle. Paint only: no reflow. */
 @keyframes nabd-halo-beat {
-  0%   { opacity: 0.5;  transform: scale(1); }
-  9%   { opacity: 0;    transform: scale(1.055); }
-  14%  { opacity: 0.32; transform: scale(1); }
-  23%  { opacity: 0;    transform: scale(1.045); }
-  100% { opacity: 0;    transform: scale(1.045); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.55); }
+  9%   { box-shadow: 0 0 0 12px rgba(var(--color-primary-rgb), 0); }
+  14%  { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.36); }
+  23%  { box-shadow: 0 0 0 18px rgba(var(--color-primary-rgb), 0); }
+  100% { box-shadow: 0 0 0 18px rgba(var(--color-primary-rgb), 0); }
 }
 .nabd-halo {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1.5px solid currentColor;
-  opacity: 0;
   pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0);
   animation: nabd-halo-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
 }
 
