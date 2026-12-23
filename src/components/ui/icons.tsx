@@ -73,8 +73,10 @@ export const IconPhone = (p: SVGProps<SVGSVGElement>) => (
 
 export const IconSurgery = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}>
-    <path d="M3 3l7 7M21 3l-7 7M7 10l-4 4a2 2 0 0 0 0 3l1 1a2 2 0 0 0 3 0l4-4M17 10l4 4a2 2 0 0 1 0 3l-1 1a2 2 0 0 1-3 0l-4-4" />
-    <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+    <path d="M3 9v11" />
+    <path d="M3 20h18" />
+    <path d="M3 13h11a6 6 0 0 1 6 6v1" />
+    <circle cx="7.5" cy="9.8" r="1.9" />
   </svg>
 );
 

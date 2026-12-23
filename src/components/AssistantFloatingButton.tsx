@@ -28,7 +28,7 @@ export function AssistantFloatingButton() {
         style={{
           position: "fixed",
           bottom: "24px",
-          right: "24px",
+          insetInlineEnd: "24px",
           zIndex: 999999,
         }}
       >
