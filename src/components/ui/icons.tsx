@@ -72,14 +72,14 @@ export const IconPhone = (p: SVGProps<SVGSVGElement>) => (
 );
 
 export const IconSurgery = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}>
+  <svg {...base} {...p}>
     <path d="M3 3l7 7M21 3l-7 7M7 10l-4 4a2 2 0 0 0 0 3l1 1a2 2 0 0 0 3 0l4-4M17 10l4 4a2 2 0 0 1 0 3l-1 1a2 2 0 0 1-3 0l-4-4" />
     <circle cx="12" cy="12" r="1.3" fill="currentColor" />
   </svg>
 );
 
 export const IconChat = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}>
+  <svg {...base} {...p}>
     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
   </svg>
 );

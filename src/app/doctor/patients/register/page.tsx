@@ -379,9 +379,6 @@ export default function RegisterPatientPage() {
       {/* Step 4: Done */}
       {step === "done" && (
         <Card glass vibrant className="border-success/30 text-center p-8">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-success/20 text-3xl">
-            
-          </div>
           <h2 className="font-display text-xl font-bold text-text-primary">تم التسجيل بنجاح!</h2>
           <p className="mt-2 text-sm text-text-secondary">
             تم إنشاء حساب المريض. تذكّر إعطاءه كلمة المرور يدوياً

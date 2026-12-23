@@ -76,11 +76,8 @@ export default function AdminProfilePage() {
 
       {/* Profile Card */}
       <Card glass vibrant className="border-accent/20">
-        <div className="flex items-center gap-5">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent/30 to-primary/20 text-2xl font-black text-accent">
-            {profile.firstName?.[0]?.toUpperCase() ?? "A"}
-          </div>
-          <div>
+        <div className="flex items-center">
+          <div className="min-w-0">
             <h2 className="font-display text-xl font-extrabold text-text-primary">
               {profile.firstName} {profile.lastName}
             </h2>

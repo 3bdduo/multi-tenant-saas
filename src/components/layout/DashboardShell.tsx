@@ -73,12 +73,10 @@ export function DashboardShell({
   // User Profile State
   const [profileData, setProfileData] = useState<{
     name: string;
-    avatar: string;
     roleLabel: string;
     profileHref: string;
   }>({
     name: "المستخدم",
-    avatar: "/avatars/patient.jpg",
     roleLabel: "بوابة المريض",
     profileHref: "/patient/profile",
   });
@@ -93,20 +91,16 @@ export function DashboardShell({
       else currentRole = "Patient";
     }
 
-    let defaultAvatar = "/avatars/patient.jpg";
     let defaultLabel = "بوابة المريض";
     let defaultHref = "/patient/profile";
 
     if (currentRole === "Doctor") {
-      defaultAvatar = "/avatars/doctor.jpg";
       defaultLabel = "بوابة الطبيب";
       defaultHref = "/doctor/account-settings";
     } else if (currentRole === "Hospital") {
-      defaultAvatar = "/avatars/hospital.jpg";
       defaultLabel = "بوابة المستشفى";
       defaultHref = "/hospital/profile";
     } else if (currentRole === "Admin") {
-      defaultAvatar = "/avatars/admin.jpg";
       defaultLabel = "بوابة الإدارة";
       defaultHref = "/admin/profile";
     }
@@ -127,7 +121,6 @@ export function DashboardShell({
             : currentRole === "Admin"
               ? "المشرف العام"
               : "المريض"),
-      avatar: defaultAvatar,
       roleLabel: defaultLabel,
       profileHref: defaultHref,
     });
@@ -223,28 +216,15 @@ export function DashboardShell({
           </button>
         </div>
 
-        {/* ── Profile Section (Under Logo) ── */}
+        {/* ── Profile Section (Under Logo) — name only, no avatar ── */}
         <div className="mb-3 w-full">
           {!isCollapsed ? (
             <Link
               href={profileData.profileHref}
               prefetch
-              className="group relative flex items-center gap-3 rounded-2xl p-2.5 transition-all duration-200 border border-border/40 bg-surface-raised/40 hover:bg-primary-soft/40 hover:border-primary/30 cursor-pointer shadow-xs"
+              className="group relative flex items-center rounded-2xl p-2.5 transition-all duration-200 border border-border/40 bg-surface-raised/40 hover:bg-primary-soft/40 hover:border-primary/30 cursor-pointer shadow-xs"
               title={`${profileData.name} - ${profileData.roleLabel} (انقر لفتح الإعدادات)`}
             >
-              {/* Avatar with Role Badge & Online Indicator */}
-              <div className="relative shrink-0">
-                <div className="h-11 w-11 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-md bg-surface-raised group-hover:border-primary transition-all">
-                  <img
-                    src={profileData.avatar}
-                    alt={profileData.name}
-                    className="h-full w-full object-cover select-none group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <span className="absolute -bottom-0.5 h-3.5 w-3.5 rounded-full bg-success live-dot border-2 border-surface shadow-xs" style={{ insetInlineStart: "-2px" }} />
-              </div>
-
-              {/* Name & Role Portal Badge (Clear, fits perfectly without truncation) */}
               <div className="flex flex-1 flex-col min-w-0 justify-center">
                 <div className="flex items-center justify-between gap-1">
                   <span className="font-bold text-sm text-text-primary truncate group-hover:text-primary transition-colors">
@@ -266,19 +246,11 @@ export function DashboardShell({
               <Link
                 href={profileData.profileHref}
                 prefetch
-                className="group relative flex items-center justify-center p-1 rounded-2xl hover:bg-primary-soft/50 transition-colors"
-                title={`${profileData.name} (${profileData.roleLabel}) - انقر للإعدادات`}
+                className="flex h-9 w-9 items-center justify-center rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
+                title={`${profileData.name} (${profileData.roleLabel})`}
+                aria-label={`${profileData.name} - ${profileData.roleLabel}`}
               >
-                <div className="relative">
-                  <div className="h-11 w-11 rounded-2xl overflow-hidden border-2 border-primary/40 shadow-md bg-surface-raised group-hover:border-primary transition-all group-hover:scale-105">
-                    <img
-                      src={profileData.avatar}
-                      alt={profileData.name}
-                      className="h-full w-full object-cover select-none"
-                    />
-                  </div>
-                  <span className="absolute -bottom-0.5 h-3.5 w-3.5 rounded-full bg-success live-dot border-2 border-surface" style={{ insetInlineStart: "-2px" }} />
-                </div>
+                <SettingsIcon />
               </Link>
             </div>
           )}
@@ -337,19 +309,6 @@ export function DashboardShell({
             isCollapsed ? "items-center" : ""
           }`}
         >
-          {/* Mode switch inside sidebar */}
-          {!isCollapsed ? (
-            <div className="flex items-center justify-between rounded-xl px-3 py-2 bg-surface-raised/60 border border-border/40 text-xs font-semibold text-text-secondary">
-              <div className="flex items-center gap-2">
-                <SunMoonIcon />
-                <span>المظهر</span>
-              </div>
-            </div>
-          ) : (
-            <div className="flex justify-center w-full" title="تبديل الوضع الليلي / النهاري">
-            </div>
-          )}
-
           {/* Logout Button */}
           {!isCollapsed ? (
             <Button
@@ -404,7 +363,6 @@ export function DashboardShell({
               <Logo size="sm" />
             </div>
           </div>
-          {/* Inline-end side (left in RTL): compact theme toggle */}
         </div>
 
         {/* Mobile Drawer Overlay */}
@@ -447,16 +405,6 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 rounded-2xl p-2.5 border border-border/50 bg-surface-raised/50"
               >
-                <div className="relative shrink-0">
-                  <div className="h-11 w-11 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-md bg-surface-raised">
-                    <img
-                      src={profileData.avatar}
-                      alt={profileData.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <span className="absolute -bottom-0.5 h-3.5 w-3.5 rounded-full bg-success live-dot border-2 border-surface" style={{ insetInlineStart: "-2px" }} />
-                </div>
                 <div className="flex flex-1 flex-col min-w-0 leading-tight">
                   <span className="font-bold text-sm text-text-primary truncate">
                     {profileData.name}
@@ -501,10 +449,6 @@ export function DashboardShell({
 
               {/* Mobile Drawer Bottom */}
               <div className="pt-3 border-t border-border/50 flex flex-col gap-2">
-                <div className="flex items-center justify-between rounded-xl px-3 py-2 bg-surface-raised/60 border border-border/40 text-xs font-semibold text-text-secondary">
-                  <span>المظهر</span>
-                </div>
-
                 <Button
                   variant="ghost"
                   size="sm"
@@ -628,25 +572,6 @@ function PanelToggleIcon({ isCollapsed }: { isCollapsed: boolean }) {
       <rect width="18" height="18" x="3" y="3" rx="2" />
       <path d="M9 3v18" />
       <path d="m14 9-3 3 3 3" />
-    </svg>
-  );
-}
-
-function SunMoonIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
     </svg>
   );
 }

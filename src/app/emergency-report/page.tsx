@@ -105,8 +105,6 @@ export default function EmergencyReportPage() {
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2">
           <Logo size="sm" />
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <div className="scale-90 sm:scale-100 origin-left">
-            </div>
             <Link href="/emergency-track">
               <Button variant="secondary" size="sm" className="text-xs px-2.5 sm:px-4 py-1.5 sm:py-2">
                 متابعة بلاغ

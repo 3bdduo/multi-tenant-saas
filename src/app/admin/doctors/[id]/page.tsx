@@ -97,10 +97,7 @@ export default function AdminDoctorDetailPage() {
 
       {/* Doctor Hero */}
       <Card glass vibrant className="border-primary/20">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 text-2xl font-black text-primary">
-            {doctor.firstName?.[0]?.toUpperCase() ?? "د"}
-          </div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="font-display text-2xl font-extrabold text-text-primary">

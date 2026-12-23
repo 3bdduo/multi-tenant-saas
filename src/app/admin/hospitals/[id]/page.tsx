@@ -101,16 +101,7 @@ export default function AdminHospitalDetailPage() {
 
       {/* Hospital Hero */}
       <Card glass vibrant className="border-primary/20">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 text-primary">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 21h18" />
-              <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16" />
-              <path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4" />
-              <path d="M10 9h4" />
-              <path d="M12 7v4" />
-            </svg>
-          </div>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="font-display text-2xl font-extrabold text-text-primary">

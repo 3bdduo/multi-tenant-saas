@@ -73,8 +73,6 @@ export default function LoginPage() {
       <div className="absolute top-4 sm:top-6 z-20" style={{ insetInlineStart: "1rem" }}>
         <QuickNav className="mb-0" />
       </div>
-      <div className="absolute top-4 sm:top-6 z-20" style={{ insetInlineEnd: "1rem" }}>
-      </div>
       <Card glass vibrant className="w-full max-w-md animate-scale-in-slow p-5 sm:p-8 border-primary/20 shadow-md">
         <div className="flex flex-col items-center text-center">
           <div className="mb-4">

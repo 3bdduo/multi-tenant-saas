@@ -18,8 +18,6 @@ export default function ClinicsLayout({
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Logo size="sm" />
-          <div className="flex items-center gap-3">
-          </div>
         </div>
       </header>
 

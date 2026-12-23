@@ -794,7 +794,7 @@ export default function PatientRecordsPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/50">
                   <div>
                     <span className="text-[10px] font-bold text-primary bg-primary-soft px-2.5 py-1 rounded-full uppercaser">
-                      تشخيص طبي معتمد
+                      تشخيص طبي
                     </span>
                     <p className="font-display font-extrabold text-text-primary text-lg mt-1.5">
                       {r.diagnosis}

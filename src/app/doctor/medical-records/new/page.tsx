@@ -424,7 +424,6 @@ export default function NewMedicalRecordPage() {
                   className="sr-only"
                 />
                 <div className="flex items-center gap-3">
-                  <span className="text-xl"></span>
                   <div>
                     <p className="font-bold text-sm text-text-primary">خاص (Private)</p>
                     <p className="text-xs text-text-secondary mt-0.5">
@@ -449,7 +448,6 @@ export default function NewMedicalRecordPage() {
                   className="sr-only"
                 />
                 <div className="flex items-center gap-3">
-                  <span className="text-xl"></span>
                   <div>
                     <p className="font-bold text-sm text-text-primary">مشارك (Shared)</p>
                     <p className="text-xs text-text-secondary mt-0.5">
@@ -484,9 +482,6 @@ export default function NewMedicalRecordPage() {
       {/* ─── Step 3: Done ───────────────────────────────────────────────────── */}
       {step === "done" && (
         <Card glass vibrant className="border-success/30 text-center p-8">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-success/20 text-3xl">
-            
-          </div>
           <h2 className="font-display text-xl font-bold text-text-primary">تم حفظ السجل الطبي!</h2>
           <p className="mt-2 text-sm text-text-secondary">
             السجل الطبي أُضيف رسمياً إلى ملف المريض

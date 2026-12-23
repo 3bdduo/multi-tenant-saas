@@ -192,7 +192,6 @@ function SmartAssistantInner() {
         />
       )}
 
-      {}
       {isOpen && (
         <div
           className="fixed inset-0 z-[99996] pointer-events-none"

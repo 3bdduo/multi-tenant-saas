@@ -42,9 +42,6 @@ export default function MedicalRecordDetailPage() {
   if (error) {
     return (
       <Card className="mx-auto max-w-lg text-center p-8 border-danger/30 animate-fade-in">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-danger/10 text-2xl">
-          
-        </div>
         <p className="font-bold text-danger">{error}</p>
         <Button className="mt-4" variant="secondary" onClick={() => router.back()}>العودة</Button>
       </Card>

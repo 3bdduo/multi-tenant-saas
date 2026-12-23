@@ -291,7 +291,7 @@ export default function BookingSettingsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col gap-2">
             <label className="text-sm font-bold text-text-primary">
-              نظام الحجز المعتمد
+              نظام الحجز
             </label>
             <div className="p-4 rounded-2xl border border-primary/40 bg-primary/10 shadow-glow-cyan">
               <div className="flex items-center gap-2">

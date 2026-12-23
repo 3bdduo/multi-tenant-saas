@@ -177,10 +177,7 @@ export default function DoctorPatientDetailPage() {
     <div className="flex flex-col gap-6 animate-fade-in pb-12">
       <Card glass vibrant className="p-5 sm:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
-            <div className="flex h-14 w-14 sm:h-16 sm:w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 text-xl sm:text-2xl font-black text-primary shadow-glow-cyan">
-              {patient.firstName?.[0]?.toUpperCase() ?? "م"}
-            </div>
+          <div className="flex items-center min-w-0">
             <div className="flex-1 min-w-0">
               <h1 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary truncate">
                 {patient.firstName} {patient.lastName}

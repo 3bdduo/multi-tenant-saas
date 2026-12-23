@@ -153,10 +153,8 @@ export default function DoctorAccountSettingsPage() {
         </p>
       </div>
 
-      {}
       <Card glass vibrant className="p-6 md:p-8 shadow-2xl">
         <h2 className="font-display text-lg font-bold text-text-primary mb-5 flex items-center gap-2 border-b border-border/50 pb-3">
-          <span></span>
           <span>البيانات الشخصية وبيانات الحساب</span>
         </h2>
 
@@ -225,10 +223,8 @@ export default function DoctorAccountSettingsPage() {
         </form>
       </Card>
 
-      {}
       <Card glass vibrant className="p-6 md:p-8 shadow-2xl">
         <h2 className="font-display text-lg font-bold text-text-primary mb-5 flex items-center gap-2 border-b border-border/50 pb-3">
-          <span></span>
           <span>تغيير كلمة المرور (Password)</span>
         </h2>
 
@@ -282,7 +278,6 @@ export default function DoctorAccountSettingsPage() {
         </form>
       </Card>
 
-      {}
       <Card className="p-6 md:p-8 border-danger/30 bg-danger/5 shadow-2xl">
         <h2 className="font-display text-lg font-bold text-danger mb-2">
           منطقة الخطر (حذف الحساب)
@@ -299,14 +294,10 @@ export default function DoctorAccountSettingsPage() {
         </Button>
       </Card>
 
-      {}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <Card className="max-w-md w-full shadow-2xl border-danger/50 bg-surface">
             <div className="flex flex-col items-center text-center gap-4 py-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-danger/10 text-danger text-3xl font-black">
-                !
-              </div>
               <div>
                 <h3 className="font-display text-xl font-bold text-text-primary">
                   هل أنت متأكد من حذف حسابك؟

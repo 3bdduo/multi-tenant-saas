@@ -18,7 +18,7 @@ const SPECIALTIES = [
   {
     title: "باطنة وجهاز هضمي",
     desc: "تشخيص وعلاج الأمراض الباطنية والمزمنة ومتابعة السكري والضغط",
-    tag: "الأكثر طلباً",
+    tag: "أمراض مزمنة",
   },
   {
     title: "طب الأطفال وحديثي الولادة",
@@ -28,12 +28,12 @@ const SPECIALTIES = [
   {
     title: "أمراض القلب والأوعية",
     desc: "فحوصات تخطيط القلب، قياس الإجهاد، ومتابعة صحة الشرايين وضغط الدم",
-    tag: "استشاريون معتمدون",
+    tag: "فحوصات القلب",
   },
   {
     title: "جراحة العظام والمفاصل",
     desc: "علاج آلام المفاصل والعمود الفقري وإصابات الملاعب والكسور والتأهيل",
-    tag: "متاح الآن",
+    tag: "تأهيل وعلاج",
   },
   {
     title: "طب وجراحة العيون",
@@ -59,16 +59,16 @@ const SPECIALTIES = [
 
 const PORTALS = [
   {
-    pill: "استجابة فورية",
+    pill: "بلاغات الطوارئ",
     title: "الطوارئ وبلاغات الحالات الحرجة",
     desc: "أرسل تقرير حالة طارئة عاجل للمستشفيات مع الموقع والتفاصيل الحيوية، أو تابع حالة بلاغك السابقة برمز التتبع.",
     links: [
-      { label: "إرسال تقرير طوارئ فوري", href: "/emergency-report" },
+      { label: "إرسال تقرير طوارئ", href: "/emergency-report" },
       { label: "متابعة حالة بلاغ طوارئ", href: "/emergency-track" },
     ],
   },
   {
-    pill: "حجز فوري ومتابعة صحية",
+    pill: "حجز ومتابعة صحية",
     title: "بوابة المرضى والحجوزات",
     desc: "تصفح الأطباء والعيادات، احجز موعدك دون انتظار، واطلع على ملفك الطبي والروشتات الإلكترونية.",
     links: [
@@ -89,7 +89,7 @@ const PORTALS = [
   {
     pill: "منظومة المستشفيات المركزية",
     title: "بوابة المستشفيات والمنشآت",
-    desc: "استقبال حالات الطوارئ والإسعاف المحولة فورياً، توزيع الأسرة والأقسام التخصصية، وتنسيق العمليات الجراحية.",
+    desc: "استقبال بلاغات الطوارئ المحوّلة من المرضى ومتابعتها حتى الإغلاق، وتنسيق طلبات العمليات الجراحية.",
     links: [
       { label: "بوابة دخول المستشفى", href: "/login" },
       { label: "تسجيل منشأة طبية جديدة", href: "/register?type=hospital" },
@@ -112,7 +112,7 @@ const INFRASTRUCTURE: { num: string; tag?: string; title: string; desc: string }
   {
     num: "03",
     title: "الروشتة والتقارير الرقمية",
-    desc: "إصدار وصفات دوائية واضحة تمنع الأخطاء الدوائية وتسهل صرف العلاج مع أرشيف فوري لكل الاستشارات السابقة.",
+    desc: "إصدار وصفات دوائية واضحة مع أرشيف لكل الاستشارات السابقة.",
   },
   {
     num: "04",
@@ -123,12 +123,12 @@ const INFRASTRUCTURE: { num: string; tag?: string; title: string; desc: string }
     num: "05",
     tag: "ربط متكامل",
     title: "تنسيق العمليات الجراحية والاستشارات",
-    desc: "حجز غرف العمليات، متابعة الأسرة المتاحة، وجدولة الفرق الطبية المشتركة بين العيادات الخارجية وأقسام المستشفيات المركزية.",
+    desc: "تقديم طلب حجز عملية مع التقارير الطبية، ومتابعة الطلب حتى قبوله من طبيب أو مستشفى.",
   },
   {
     num: "06",
-    title: "حماية الخصوصية وتشفير البيانات الطبية",
-    desc: "تشفير البيانات وصلاحيات وصول دقيقة حسب الدور الطبي، تضمن سرية المعلومات الصحية للمريض.",
+    title: "حماية الخصوصية وصلاحيات الوصول",
+    desc: "صلاحيات وصول محددة حسب الدور الطبي، فلا يصل إلى الملف الطبي إلا من له صلاحية عليه.",
   },
 ];
 
@@ -144,14 +144,14 @@ const PATIENT_STEPS = [
   },
   {
     title: "احضر الكشف واستلم روشتتك",
-    desc: "احضر استشارتك بدون طوابير، واحصل على روشتتك الطبية الرقمية المعتمدة محفوظة في ملفك الصحي مدى الحياة.",
+    desc: "احضر استشارتك بدون طوابير، واحصل على روشتتك الطبية الرقمية محفوظة في ملفك الصحي.",
   },
 ];
 
 const PROVIDER_STEPS = [
   {
     title: "سجّل واعتمد منشأتك",
-    desc: "أنشئ حساب طبيب أو مستشفى، وأدخل بيانات الترخيص والتخصص لتفعيل حسابك في المنظومة الطبية المعتمدة.",
+    desc: "أنشئ حساب طبيب أو مستشفى، وأدخل بيانات الترخيص والتخصص لتفعيل حسابك في المنظومة.",
   },
   {
     title: "اضبط مواعيدك وخدماتك",
@@ -167,15 +167,15 @@ const PROVIDER_STEPS = [
 const FAQS = [
   {
     q: "كيف يمكنني حجز موعد كشف في إحدى العيادات المتاحة؟",
-    a: "يمكنك التوجه مباشرة لصفحة 'تصفح العيادات'، واختيار التخصص المطلوب والطبيب المناسب، ثم تحديد التاريخ والوقت المتاحين وتأكيد الحجز فورياً سواء كنت زائراً أو تملك حساب مريض لمتابعة الكشف.",
+    a: "يمكنك التوجه مباشرة لصفحة 'تصفح العيادات'، واختيار التخصص المطلوب والطبيب المناسب، ثم تحديد التاريخ والوقت المتاحين وتأكيد الحجز بعد تسجيل الدخول بحساب مريض لمتابعة الكشف.",
   },
   {
-    q: "هل بياناتي وسجلاتي الطبية مشفرة ومحمية؟",
+    q: "هل بياناتي وسجلاتي الطبية محمية؟",
     a: "تُحفظ السجلات الطبية مع صلاحيات وصول محددة حسب الدور الطبي، ولا يصل إلى الملف إلا الطبيب المعالج والجهة المرخصة.",
   },
   {
     q: "كيف تعمل خدمة متابعة الطوارئ؟",
-    a: "عند إرسال بلاغ طوارئ يصدر النظام كود تتبع لحظي، يمكنك من خلاله متابعة حالة البلاغ والمستشفى المستقبِل حتى وصول الحالة.",
+    a: "عند إرسال بلاغ طوارئ يصدر النظام كود تتبع، يمكنك من خلاله متابعة حالة البلاغ وعدد المستشفيات التي استلمته.",
   },
   {
     q: "كيف يمكن لطبيب أو عيادة أو مستشفى الانضمام لمنصة نبض؟",
@@ -401,7 +401,7 @@ export default function LandingPage() {
               id="specialties-heading"
               eyebrow="تغطية طبية شاملة"
               title="استكشف التخصصات الطبية المتاحة"
-              desc="اختر التخصص المطلوب لاستعراض العيادات المعتمدة، مواعيد الأطباء، وتقييمات المرضى لحجز كشفك مباشرة."
+              desc="اختر التخصص المطلوب لاستعراض العيادات المتاحة ومواعيد الأطباء لحجز كشفك."
             />
 
             <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
@@ -491,22 +491,6 @@ export default function LandingPage() {
                   </div>
                   <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{item.title}</h3>
                   <p className="text-[15px] leading-[1.85] text-text-muted">{item.desc}</p>
-                  <div className="mt-4 flex items-center gap-[7px] border-t border-[#EDE6D5] pt-3.5 text-[13px] font-medium text-primary">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 12.5 9.5 18 20 6.5" />
-                    </svg>
-                    <span>مفعل تلقائياً لكافة المشتركين</span>
-                  </div>
                 </article>
               ))}
             </div>
@@ -591,8 +575,8 @@ export default function LandingPage() {
                 هل تواجه حالة طبية طارئة تتطلب تدخلاً عاجلاً؟
               </h2>
               <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.95] text-[#CDD9C8]">
-                شبكة نبض للطوارئ متصلة فورياً مع غرف العمليات المركزية وأطقم الإسعاف
-                بالمستشفيات الشريكة لتجهيز الفرز الطبي قبل وصول الحالة.
+                يصل بلاغ الطوارئ بالموقع والتفاصيل إلى المستشفيات المسجّلة في نبض،
+                لتجهيز الفرز الطبي قبل وصول الحالة.
               </p>
               <div className="mt-[30px] flex flex-wrap gap-3">
                 <Link
@@ -612,9 +596,9 @@ export default function LandingPage() {
 
             <div className="grid gap-3.5 rounded-[20px] border border-band/[0.22] p-6">
               {[
-                "تحويل فوري لأقرب مستشفى",
+                "يصل البلاغ إلى المستشفيات المسجّلة",
                 "كود تتبع لحظي لكل بلاغ",
-                "إشعار مسبق لغرفة الطوارئ",
+                "يظهر للمستشفى فور إرساله",
                 "خط الإسعاف الموحد: 123",
               ].map((row) => (
                 <div key={row} className="flex items-center gap-3 text-[14.5px] text-band">
@@ -700,7 +684,7 @@ export default function LandingPage() {
               <h4 className="mb-3.5 font-display text-[15px] font-bold text-text-primary">خدمات المرضى</h4>
               <ul className="grid gap-[9px] text-[14px] text-text-muted">
                 <li><Link href="/clinics" className="hover:text-primary">تصفح العيادات المتاحة</Link></li>
-                <li><Link href="/clinics" className="hover:text-primary">حجز موعد كشف فوري</Link></li>
+                <li><Link href="/clinics" className="hover:text-primary">حجز موعد كشف</Link></li>
                 <li><Link href="/login" className="hover:text-primary">بوابة دخول المريض</Link></li>
                 <li><Link href="/register?type=patient" className="hover:text-primary">إنشاء حساب مريض جديد</Link></li>
               </ul>
@@ -723,14 +707,12 @@ export default function LandingPage() {
                 <li><Link href="/emergency-report" className="hover:text-primary">إرسال تقرير طوارئ</Link></li>
                 <li><Link href="/emergency-track" className="hover:text-primary">متابعة بلاغ طوارئ سابق</Link></li>
                 <li><a href="tel:123" className="hover:text-primary">خط الإسعاف الموحد: 123</a></li>
-                <li><a href="mailto:support@nabd.care" className="hover:text-primary">الدعم الفني الطبي: support@nabd.care</a></li>
               </ul>
             </div>
           </div>
 
           <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#E4DCC9] py-5 text-[13px] text-text-muted sm:flex-row">
             <span>© 2026 نبض. جميع الحقوق محفوظة</span>
-            <span>سياسة الخصوصية · شروط الاستخدام</span>
           </div>
         </div>
       </footer>

@@ -62,8 +62,6 @@ export default function AdminLoginPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center px-6 py-12">
-      <div className="absolute top-6 left-6 z-20">
-      </div>
       <Card glass vibrant className="w-full max-w-md animate-scale-in-slow p-8 border-accent/30 shadow-2xl shadow-accent/10">
         <div className="flex flex-col items-center text-center">
           <div className="mb-4">

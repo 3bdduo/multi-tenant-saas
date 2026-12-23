@@ -154,7 +154,7 @@ export function FileViewerModal({ file, onClose }: FileViewerModalProps) {
         <div className="px-5 py-2.5 bg-surface-raised border-t border-border/50 flex items-center justify-between text-xs text-text-secondary">
           <div className="flex items-center gap-2 truncate">
             <span className="inline-block w-2 h-2 rounded-full bg-success"></span>
-            <span className="truncate">{file.name || "مستند طبي معتمد"}</span>
+            <span className="truncate">{file.name || "مستند طبي"}</span>
             {file.subtitle && <span className="text-text-muted">({file.subtitle})</span>}
           </div>
           <span className="text-[11px] shrink-0 font-medium">

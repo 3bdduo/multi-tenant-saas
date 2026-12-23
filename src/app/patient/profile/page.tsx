@@ -89,11 +89,8 @@ export default function PatientProfilePage() {
 
       {/* Profile Card */}
       <Card glass vibrant className="border-primary/20">
-        <div className="flex items-center gap-5">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 text-3xl font-black text-primary">
-            {profile.firstName?.[0]?.toUpperCase() ?? "م"}
-          </div>
-          <div>
+        <div className="flex items-center">
+          <div className="min-w-0">
             <h2 className="font-display text-xl font-extrabold text-text-primary">
               {profile.firstName} {profile.lastName}
             </h2>
