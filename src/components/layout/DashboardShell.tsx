@@ -6,6 +6,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/Button";
 import { Logo, NabdLogoIcon } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { getMyProfile } from "@/lib/api/patient";
 import { getMe as getDoctorMe } from "@/lib/api/doctor";
 import { getMyHospital } from "@/lib/api/hospital";
@@ -309,6 +310,13 @@ export function DashboardShell({
             isCollapsed ? "items-center" : ""
           }`}
         >
+          {/* Theme switch — light / dark */}
+          {!isCollapsed ? (
+            <ThemeToggle variant="row" />
+          ) : (
+            <ThemeToggle variant="icon" className="border-transparent" />
+          )}
+
           {/* Logout Button */}
           {!isCollapsed ? (
             <Button
@@ -449,6 +457,7 @@ export function DashboardShell({
 
               {/* Mobile Drawer Bottom */}
               <div className="pt-3 border-t border-border/50 flex flex-col gap-2">
+                <ThemeToggle variant="row" />
                 <Button
                   variant="ghost"
                   size="sm"

@@ -258,14 +258,9 @@ function SmartAssistantInner() {
                         "border border-dashed border-border shadow-none"
                       : /* active */
                         "cursor-pointer active:scale-95 hover:scale-[1.08] " +
-                        "bg-gradient-to-b from-white via-[#F3F9F9] to-[#E3EFEF] " +
-                        "text-[#0A1D22] border border-[#B7CBCF] " +
-                        "shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_14px_rgba(6,50,52,0.16)] " +
-                        "hover:border-[#086B67] hover:shadow-[0_6px_20px_rgba(8,107,103,0.28)] " +
-                        "dark:bg-gradient-to-b dark:from-[#16252D] dark:via-[#111D24] dark:to-[#0B141A] " +
-                        "dark:text-[#EAF2F3] dark:border-[#24404A] " +
-                        "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_16px_rgba(0,0,0,0.6)] " +
-                        "dark:hover:border-[#2EC4B6] dark:hover:text-white dark:hover:shadow-[0_0_18px_rgba(46,196,182,0.35)]",
+                        "bg-surface text-text-primary border border-border " +
+                        "shadow-md " +
+                        "hover:border-primary hover:text-primary hover:bg-primary-soft",
                   ].join(" ")}
                 >
                   {item.label}
@@ -314,10 +309,9 @@ function SmartAssistantInner() {
           }}
         >
           <div className="relative whitespace-nowrap rounded-lg px-3 py-1 text-[11px] font-black shadow-lg
-            bg-[#0A1D22] text-white border border-[#1B4A50]
-            dark:bg-[#EAF2F3] dark:text-[#04191A] dark:border-[#8CEADF]">
+            bg-deep text-on-deep border border-on-deep-line">
             مساعد ذكي
-            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 block w-2 h-2 rotate-45 bg-[#0A1D22] dark:bg-[#EAF2F3] border-r border-b border-[#1B4A50] dark:border-[#8CEADF]" />
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 block w-2 h-2 rotate-45 bg-deep border-r border-b border-on-deep-line" />
           </div>
         </div>
 
@@ -327,16 +321,11 @@ function SmartAssistantInner() {
           className={[
             "relative flex h-full w-full items-center justify-center rounded-full",
             "select-none cursor-pointer outline-none transition-all duration-300 ease-out",
-            /* Light mode: DEEP TEAL orb — stands out on light backgrounds */
-            "bg-gradient-to-b from-[#12363B] via-[#0E2B30] to-[#071A1E]",
-            "text-white border-[2.5px] border-[#1F5A60]",
-            "shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),inset_0_-2px_3px_rgba(0,0,0,0.5),0_6px_22px_rgba(8,107,103,0.4)]",
-            "hover:border-[#2EC4B6] hover:scale-[1.08]",
-            /* Dark mode: GLOWING TEAL orb — stands out on dark backgrounds */
-            "dark:bg-gradient-to-b dark:from-[#9AF0E6] dark:via-[#4FD8CB] dark:to-[#22A99D]",
-            "dark:text-[#04191A] dark:border-[#8CEADF]",
-            "dark:shadow-[inset_0_2px_2px_rgba(255,255,255,0.6),inset_0_-2px_4px_rgba(0,0,0,0.15),0_8px_28px_rgba(46,196,182,0.45)]",
-            "dark:hover:border-[#D4FBF6] dark:hover:scale-[1.08]",
+            /* Deep green orb on cream, bright green orb on charcoal — same tokens */
+            "bg-gradient-to-b from-primary to-primary-hover",
+            "text-surface border-[2.5px] border-primary-light",
+            "shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),inset_0_-2px_3px_rgba(0,0,0,0.35),0_6px_22px_rgba(18,53,40,0.35)]",
+            "hover:border-primary-light hover:scale-[1.08]",
             isOpen ? "scale-[1.04] ring-4 ring-primary/25" : "",
             isDragging ? "scale-[1.12] shadow-2xl" : "",
           ].join(" ")}

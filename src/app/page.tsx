@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Landing page — cream / light green / deep green
@@ -203,12 +204,12 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
   return (
     <span
       className={`mb-4 inline-flex items-center gap-2.5 text-[13.5px] font-semibold ${
-        onDark ? "text-band" : "text-primary"
+        onDark ? "text-on-deep-muted" : "text-primary"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`block h-0.5 w-5 rounded-full ${onDark ? "bg-[#D9B98F]" : "bg-accent"}`}
+        className={`block h-0.5 w-5 rounded-full ${onDark ? "bg-on-deep-gold" : "bg-accent"}`}
       />
       {children}
     </span>
@@ -264,7 +265,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-bg text-text-secondary">
       {/* ── Header ── */}
-      <header className="sticky top-0 z-40 border-b border-[#EDE6D5] bg-bg/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg/95 backdrop-blur">
         <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-7 px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label="نبض — الصفحة الرئيسية">
             <Logo size="md" />
@@ -279,9 +280,10 @@ export default function LandingPage() {
           </nav>
 
           <div className="ms-auto flex items-center gap-2.5">
+            <ThemeToggle />
             <Link
               href="/login"
-              className="hidden rounded-full border border-[#BFD0AE] px-4 py-2.5 text-[14.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06] sm:inline-flex"
+              className="hidden rounded-full border border-outline px-4 py-2.5 text-[14.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06] sm:inline-flex"
             >
               تسجيل الدخول
             </Link>
@@ -296,7 +298,7 @@ export default function LandingPage() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label="فتح القائمة الرئيسية"
-              className="grid h-10 w-10 place-items-center rounded-xl border border-[#E4DCC9] text-primary xl:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border text-primary xl:hidden"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <path d="M4 7h16M4 12h16M4 17h16" />
@@ -306,7 +308,7 @@ export default function LandingPage() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-[#EDE6D5] bg-surface px-4 py-4 xl:hidden">
+          <div className="border-t border-border-subtle bg-surface px-4 py-4 xl:hidden">
             <nav className="flex flex-col gap-1 text-[15px]">
               {NAV.map((item) => (
                 <Link
@@ -329,7 +331,7 @@ export default function LandingPage() {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-full border border-[#BFD0AE] px-4 py-2.5 text-center text-[14.5px] font-semibold text-primary"
+                  className="flex-1 rounded-full border border-outline px-4 py-2.5 text-center text-[14.5px] font-semibold text-primary"
                 >
                   تسجيل الدخول
                 </Link>
@@ -372,7 +374,7 @@ export default function LandingPage() {
                 </Link>
                 <Link
                   href="#portals"
-                  className="inline-flex items-center justify-center rounded-full border border-[#BFD0AE] px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
+                  className="inline-flex items-center justify-center rounded-full border border-outline px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
                 >
                   بوابات المنظومة الطبية
                 </Link>
@@ -387,7 +389,7 @@ export default function LandingPage() {
               <img
                 src={HERO_IMAGE}
                 alt="استشارة طبية داخل عيادة"
-                className="h-[360px] w-full rounded-[24px] border border-[#E4DCC9] object-cover sm:h-[452px]"
+                className="h-[360px] w-full rounded-[24px] border border-border object-cover sm:h-[452px]"
                 style={{ objectPosition: "42% 32%" }}
               />
             </div>
@@ -408,7 +410,7 @@ export default function LandingPage() {
               {SPECIALTIES.map((spec) => (
                 <article
                   key={spec.title}
-                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
+                  className="rounded-[20px] border border-border bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-outline-strong"
                 >
                   <span className="mb-2 block text-[12.5px] font-semibold text-accent">{spec.tag}</span>
                   <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{spec.title}</h3>
@@ -423,7 +425,7 @@ export default function LandingPage() {
             <div className="mt-[34px] text-center">
               <Link
                 href="/clinics"
-                className="inline-flex items-center justify-center rounded-full border border-[#BFD0AE] px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
+                className="inline-flex items-center justify-center rounded-full border border-outline px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
               >
                 تصفح كافة العيادات والأطباء
               </Link>
@@ -445,16 +447,16 @@ export default function LandingPage() {
               {PORTALS.map((portal) => (
                 <article
                   key={portal.title}
-                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[30px_28px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
+                  className="rounded-[20px] border border-border bg-surface p-[30px_28px] transition-all duration-200 hover:-translate-y-0.5 hover:border-outline-strong"
                 >
                   <div className="mb-3 flex flex-wrap gap-2">
-                    <span className="inline-block rounded-full border border-[#D3E2C3] bg-band px-[11px] py-[5px] text-[12px] font-semibold text-primary">
+                    <span className="inline-block rounded-full border border-outline bg-band px-[11px] py-[5px] text-[12px] font-semibold text-primary">
                       {portal.pill}
                     </span>
                   </div>
                   <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{portal.title}</h3>
                   <p className="text-[15px] leading-[1.85] text-text-muted">{portal.desc}</p>
-                  <div className="mt-5 flex flex-wrap gap-x-[18px] gap-y-3 border-t border-[#EDE6D5] pt-[18px]">
+                  <div className="mt-5 flex flex-wrap gap-x-[18px] gap-y-3 border-t border-border-subtle pt-[18px]">
                     {portal.links.map((link) => (
                       <ArrowLink key={link.label} href={link.href}>
                         {link.label}
@@ -481,7 +483,7 @@ export default function LandingPage() {
               {INFRASTRUCTURE.map((item) => (
                 <article
                   key={item.num}
-                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
+                  className="rounded-[20px] border border-border bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-outline-strong"
                 >
                   <div className="mb-3.5 flex items-center justify-between">
                     <span className="font-display text-[13px] font-bold text-accent">{item.num}</span>
@@ -509,7 +511,7 @@ export default function LandingPage() {
 
             <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
               <div>
-                <div className="mb-[34px] inline-flex gap-1.5 rounded-full border border-[#D6E3C8] bg-bg p-[5px]">
+                <div className="mb-[34px] inline-flex gap-1.5 rounded-full border border-outline bg-bg p-[5px]">
                   <button
                     type="button"
                     onClick={() => setTab("patient")}
@@ -535,17 +537,17 @@ export default function LandingPage() {
                     <div
                       key={step.title}
                       className={`flex gap-[18px] py-[22px] ${
-                        i === 0 ? "pt-0" : "border-t border-[#CFDEC0]"
+                        i === 0 ? "pt-0" : "border-t border-divider"
                       }`}
                     >
-                      <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-primary font-display text-[16px] font-bold text-band">
+                      <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-primary font-display text-[16px] font-bold text-primary-foreground">
                         {i + 1}
                       </span>
                       <div>
                         <h3 className="mb-1.5 text-[19px] font-bold leading-[1.6] text-text-primary">
                           {step.title}
                         </h3>
-                        <p className="max-w-[460px] text-[15px] leading-[1.85] text-[#47594E]">
+                        <p className="max-w-[460px] text-[15px] leading-[1.85] text-ink-soft">
                           {step.desc}
                         </p>
                       </div>
@@ -559,7 +561,7 @@ export default function LandingPage() {
                 <img
                   src={STEPS_IMAGE}
                   alt="غرفة كشف داخل عيادة"
-                  className="h-[320px] w-full rounded-[22px] border border-[#CFDEC0] object-cover sm:h-[430px]"
+                  className="h-[320px] w-full rounded-[22px] border border-divider object-cover sm:h-[430px]"
                 />
               </div>
             </div>
@@ -571,38 +573,38 @@ export default function LandingPage() {
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.25fr_.75fr] lg:gap-14 lg:px-8">
             <div>
               <Eyebrow onDark>خط الطوارئ والحالات الحرجة المباشر</Eyebrow>
-              <h2 className="max-w-[620px] text-[clamp(28px,2.7vw,38px)] font-bold leading-[1.42] text-[#F6F2E6]">
+              <h2 className="max-w-[620px] text-[clamp(28px,2.7vw,38px)] font-bold leading-[1.42] text-on-deep">
                 هل تواجه حالة طبية طارئة تتطلب تدخلاً عاجلاً؟
               </h2>
-              <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.95] text-[#CDD9C8]">
+              <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.95] text-on-deep-muted">
                 يصل بلاغ الطوارئ بالموقع والتفاصيل إلى المستشفيات المسجّلة في نبض،
                 لتجهيز الفرز الطبي قبل وصول الحالة.
               </p>
               <div className="mt-[30px] flex flex-wrap gap-3">
                 <Link
                   href="/emergency-report"
-                  className="inline-flex items-center justify-center rounded-full bg-bg px-6 py-[15px] text-[15.5px] font-semibold text-deep transition-colors hover:bg-surface"
+                  className="inline-flex items-center justify-center rounded-full bg-on-deep-cta px-6 py-[15px] text-[15.5px] font-semibold text-on-deep-cta-fg transition-colors hover:bg-on-deep-cta-hover"
                 >
                   تقديم بلاغ طوارئ الآن
                 </Link>
                 <Link
                   href="/emergency-track"
-                  className="inline-flex items-center justify-center rounded-full border border-band/45 px-6 py-[15px] text-[15.5px] font-semibold text-band transition-colors hover:border-band hover:bg-band/[0.08]"
+                  className="inline-flex items-center justify-center rounded-full border border-on-deep-line px-6 py-[15px] text-[15.5px] font-semibold text-on-deep-muted transition-colors hover:border-on-deep-muted hover:bg-on-deep-line-soft"
                 >
                   تتبع بلاغ سابق بكود التتبع
                 </Link>
               </div>
             </div>
 
-            <div className="grid gap-3.5 rounded-[20px] border border-band/[0.22] p-6">
+            <div className="grid gap-3.5 rounded-[20px] border border-on-deep-line-soft p-6">
               {[
                 "يصل البلاغ إلى المستشفيات المسجّلة",
                 "كود تتبع لحظي لكل بلاغ",
                 "يظهر للمستشفى فور إرساله",
                 "خط الإسعاف الموحد: 123",
               ].map((row) => (
-                <div key={row} className="flex items-center gap-3 text-[14.5px] text-band">
-                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#CFE0BE]" />
+                <div key={row} className="flex items-center gap-3 text-[14.5px] text-on-deep-muted">
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-on-deep-dot" />
                   <span>{row}</span>
                 </div>
               ))}
@@ -611,7 +613,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section id="faq" className="bg-[#F4EEDF] py-[92px]">
+        <section id="faq" className="bg-surface-raised py-[92px]">
           <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-4 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-16 lg:px-8">
             <div className="max-w-[380px]">
               <Eyebrow>إجابات وتوضيحات</Eyebrow>
@@ -632,7 +634,7 @@ export default function LandingPage() {
                 return (
                   <div
                     key={faq.q}
-                    className="overflow-hidden rounded-[14px] border border-[#E4DCC9] bg-surface"
+                    className="overflow-hidden rounded-[14px] border border-border bg-surface"
                   >
                     <button
                       type="button"
@@ -667,7 +669,7 @@ export default function LandingPage() {
       </main>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-[#E4DCC9] bg-[#F4EEDF] pt-[72px] pb-[88px]">
+      <footer className="border-t border-border bg-surface-raised pt-[72px] pb-[88px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <div>
@@ -711,7 +713,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#E4DCC9] py-5 text-[13px] text-text-muted sm:flex-row">
+          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border py-5 text-[13px] text-text-muted sm:flex-row">
             <span>© 2026 نبض. جميع الحقوق محفوظة</span>
           </div>
         </div>

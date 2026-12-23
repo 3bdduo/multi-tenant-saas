@@ -31,8 +31,18 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#FAF5E9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF5E9" },
+    { media: "(prefers-color-scheme: dark)", color: "#16171A" },
+  ],
 };
+
+/**
+ * Runs before the first paint: picks the stored theme, or the operating
+ * system preference when nothing is stored, and puts it on <html> so the
+ * page never flashes the wrong theme.
+ */
+const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("nabd-theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var t=(s==="dark"||s==="light")?s:(d?"dark":"light");var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -43,9 +53,11 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       className={`${plex.variable} ${cairo.variable}`}
     >
       <body className="font-body antialiased">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <AuthProvider>
           <GlobalPreloader />
           <HeartbeatLoader />

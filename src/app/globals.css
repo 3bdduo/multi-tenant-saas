@@ -5,10 +5,13 @@
 /*
    Design tokens — Nabd (cream / light green / deep green)
 
-   One theme only: there is no dark mode. Every colour lives here as a
-   `--color-x` custom property (and a `--color-x-rgb` triplet where an
-   rgba() is needed), and tailwind.config.js maps its colour names onto
-   them, so the whole app re-skins from this block.
+   Two themes, one token set. Every colour lives here as a `--color-x`
+   custom property (and a `--color-x-rgb` triplet where an rgba() is
+   needed), and tailwind.config.js maps its colour names onto them, so the
+   whole app re-skins from this block. The light values sit in `:root`; the
+   dark values sit in `[data-theme="dark"]` and use exactly the same names.
+   Nothing in a component should hardcode a colour - that is what breaks a
+   theme switch.
 
    Rules that must keep holding (components depend on them):
    - `text-surface` is the "on-colour" text for filled primary / accent /
@@ -144,7 +147,171 @@
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 
+
+  /* Outlines, dividers, chips - the light borders that used to be hardcoded */
+  --color-outline: #BFD0AE;
+  --color-outline-strong: #CFE0BE;
+  --color-divider: #CFDEC0;
+  --color-gold: #D9B98F;
+  --color-ink-soft: #47594E;
+
+  /* Content on the deep band */
+  --color-on-deep: #F6F2E6;
+  --color-on-deep-muted: #CDD9C8;
+  --color-on-deep-dot: #CFE0BE;
+  --color-on-deep-line: rgba(228, 238, 218, 0.45);
+  --color-on-deep-line-soft: rgba(228, 238, 218, 0.22);
+  --color-on-deep-gold: #D9B98F;
+  --color-on-deep-cta: #FAF5E9;
+  --color-on-deep-cta-hover: #FFFDF7;
+  --color-on-deep-cta-fg: #123528;
+
   color-scheme: light;
+}
+
+/* ===============================================================
+   Dark theme - charcoal (the palette approved as option 2)
+   Every name is the same as the light block above, so nothing in the app
+   needs to know which theme is on. Set `data-theme="dark"` on <html>.
+   =============================================================== */
+[data-theme="dark"] {
+  /* Surfaces */
+  --background: #16171A;
+  --background-secondary: #1B1C20;
+  --background-tertiary: #202226;
+  --color-bg: #16171A;
+  --color-surface: #1E2024;
+  --color-surface-raised: #24262B;
+  --color-card: #1E2024;
+  --color-card-foreground: #ECEDEF;
+
+  /* Band / deep band */
+  --color-band: #202227;
+  --color-deep: #0E0F11;
+
+  --mint: #1D2521;
+  --mint-border: rgba(62,174,116,.22);
+  --color-mint: #1D2521;
+
+  /* Text */
+  --foreground: #ECEDEF;
+  --foreground-muted: #959BA4;
+  --color-text-primary: #ECEDEF;
+  --color-text-secondary: #C1C5CB;
+  --color-text-muted: #959BA4;
+
+  /* Primary - the brand green, lifted so it still reads as the brand */
+  --primary: #43B77C;
+  --primary-hover: #52C88B;
+  --primary-foreground: #0E0F11;
+  --primary-light: #74D8A4;
+  --primary-soft: rgba(67,183,124,.12);
+  --color-primary: #43B77C;
+  --color-primary-hover: #52C88B;
+  --color-primary-light: #74D8A4;
+  --color-primary-soft: rgba(67,183,124,.12);
+  --color-primary-foreground: #0E0F11;
+
+  /* Secondary */
+  --secondary: #292C31;
+  --secondary-hover: #33363C;
+  --secondary-foreground: #E6E7E9;
+  --secondary-light: #43B77C;
+  --secondary-soft: rgba(67,183,124,.10);
+  --color-secondary: #292C31;
+  --color-secondary-hover: #33363C;
+  --color-secondary-foreground: #E6E7E9;
+  --color-secondary-soft: rgba(67,183,124,.10);
+
+  /* Accent */
+  --accent: #BE9560;
+  --accent-hover: #D0A771;
+  --accent-foreground: #0E0F11;
+  --accent-soft: rgba(190,149,96,.12);
+  --color-accent: #BE9560;
+  --color-accent-hover: #D0A771;
+  --color-accent-soft: rgba(190,149,96,.12);
+
+  /* Muted */
+  --muted: #1E2024;
+  --muted-foreground: #959BA4;
+  --color-muted: #1E2024;
+  --color-muted-foreground: #959BA4;
+
+  /* Borders */
+  --border: #2E3136;
+  --border-subtle: #24262B;
+  --border-hover: #43B77C;
+  --color-border: #2E3136;
+  --color-border-hover: #43B77C;
+
+  /* Navbar / Header */
+  --color-header-bg: rgba(22,23,26,.92);
+  --color-header-border: rgba(46,49,54,.9);
+
+  /* Semantic alerts */
+  --destructive: #E07C72;
+  --destructive-hover: #EE9288;
+  --destructive-foreground: #0E0F11;
+  --color-destructive: #E07C72;
+  --color-danger: #E07C72;
+  --success: #4FC183;
+  --color-success: #4FC183;
+  --warning: #BE9560;
+  --color-warning: #BE9560;
+
+  /* RGB triplets */
+  --color-bg-rgb: 22,23,26;
+  --color-surface-rgb: 30,32,36;
+  --color-surface-raised-rgb: 36,38,43;
+  --color-border-rgb: 46,49,54;
+  --color-text-primary-rgb: 236,237,239;
+  --color-text-secondary-rgb: 193,197,203;
+  --color-text-muted-rgb: 149,155,164;
+  --color-primary-rgb: 67,183,124;
+  --color-primary-light-rgb: 116,216,164;
+  --color-secondary-rgb: 41,44,49;
+  --color-accent-rgb: 190,149,96;
+  --color-success-rgb: 79,193,131;
+  --color-warning-rgb: 190,149,96;
+  --color-danger-rgb: 224,124,114;
+  --color-destructive-rgb: 224,124,114;
+
+  /* Outlines, dividers, chips */
+  --color-outline: #3C4046;
+  --color-outline-strong: #4C5159;
+  --color-divider: #2E3136;
+  --color-gold: #BE9560;
+  --color-ink-soft: #C1C5CB;
+
+  /* Content on the deep band */
+  --color-on-deep: #F0F1F2;
+  --color-on-deep-muted: #C1C5CB;
+  --color-on-deep-dot: #9AA0A8;
+  --color-on-deep-line: rgba(90, 96, 104, 0.55);
+  --color-on-deep-line-soft: rgba(90, 96, 104, 0.35);
+  --color-on-deep-gold: #BE9560;
+  --color-on-deep-cta: #43B77C;
+  --color-on-deep-cta-hover: #52C88B;
+  --color-on-deep-cta-fg: #0E0F11;
+
+  /* Shadows - the light set is tinted for cream; on charcoal they are black */
+  --card-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.55), 0 1px 3px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px -3px rgba(0, 0, 0, 0.45), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 24px -6px rgba(0, 0, 0, 0.5), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 16px 34px -8px rgba(0, 0, 0, 0.55), 0 4px 8px -3px rgba(0, 0, 0, 0.3);
+  --shadow-2xl: 0 22px 46px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(67,183,124, 0.28), 0 12px 32px -14px rgba(67,183,124, 0.4);
+  --shadow-glow-cyan: 0 6px 18px -6px rgba(67,183,124, 0.35);
+  --shadow-glow-emerald: 0 6px 18px -6px rgba(79,193,131, 0.32);
+  --shadow-glow-amber: 0 6px 18px -6px rgba(190,149,96, 0.32);
+
+  /* Glass */
+  --glass-bg: rgba(30,32,36,.82);
+  --glass-border: rgba(46,49,54,.9);
+
+  color-scheme: dark;
 }
 
 /* No letter-spacing anywhere in the product. */

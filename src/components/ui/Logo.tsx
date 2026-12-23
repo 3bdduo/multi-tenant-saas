@@ -11,9 +11,16 @@
  * tone="inverse" — cream tile, deep-green pulse, cream wordmark (deep-green bands)
  */
 
-const INK = "#14211A";
-const CREAM = "#FAF5E9";
-const DEEP = "#1F5338";
+/* Theme-aware: every colour here is a design token, so the lockup follows
+   light / dark without the logo needing to know which one is on. */
+const WORDMARK = "var(--color-text-primary)";
+const TILE = "var(--color-primary)";
+const PULSE = "var(--color-bg)";
+/* Inverted lockup for the deep band: cream tile + deep pulse in light,
+   green tile + ink pulse in dark. */
+const TILE_INVERSE = "var(--color-on-deep-cta)";
+const PULSE_INVERSE = "var(--color-on-deep-cta-fg)";
+const WORDMARK_INVERSE = "var(--color-on-deep)";
 
 export type LogoSize = "sm" | "md" | "lg" | "xl";
 export type LogoLockupTone = "ink" | "inverse";
@@ -45,11 +52,16 @@ export function NabdMark({
       className={className}
       style={{ display: "block", flexShrink: 0 }}
     >
-      <rect width="40" height="40" rx="12" fill={tone === "inverse" ? CREAM : DEEP} />
+      <rect
+        width="40"
+        height="40"
+        rx="12"
+        style={{ fill: tone === "inverse" ? TILE_INVERSE : TILE }}
+      />
       <path
         d="M7 20.4h5.4l3.2-8 4.7 15.4 3.4-11.6 2.1 4.2H33"
         fill="none"
-        stroke={tone === "inverse" ? DEEP : CREAM}
+        style={{ stroke: tone === "inverse" ? PULSE_INVERSE : PULSE }}
         strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -97,7 +109,7 @@ export function Logo({
             fontSize: word,
             lineHeight: 1,
             letterSpacing: 0,
-            color: tone === "inverse" ? CREAM : INK,
+            color: tone === "inverse" ? WORDMARK_INVERSE : WORDMARK,
           }}
         >
           نبض
