@@ -280,7 +280,7 @@ export default function LandingPage() {
           </nav>
 
           <div className="ms-auto flex items-center gap-2.5">
-            <ThemeToggle />
+            <ThemeToggle variant="header" />
             <Link
               href="/login"
               className="hidden rounded-full border border-outline px-4 py-2.5 text-[14.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06] sm:inline-flex"

@@ -41,14 +41,13 @@ function SunIcon({ className = "" }: { className?: string }) {
       width="18"
       height="18"
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+      <circle cx="12" cy="12" r="4.6" />
+      <path
+        d="M11 1.6h2v3.1h-2zM11 19.3h2v3.1h-2zM1.6 11h3.1v2H1.6zM19.3 11h3.1v2h-3.1zM4.4 2.7l1.5 1.5L3.7 6.4 2.2 4.9zM18.1 16.4l1.5 1.5 2.2-2.2-1.5-1.5zM2.2 19.1l2.2-2.2 1.5 1.5-2.2 2.2zM18.1 7.6l2.2-2.2 1.5 1.5-2.2 2.2z"
+      />
     </svg>
   );
 }
@@ -60,14 +59,12 @@ function MoonIcon({ className = "" }: { className?: string }) {
       width="18"
       height="18"
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
+      <path d="M20.6 14.6A8.9 8.9 0 0 1 9.4 3.4 8.9 8.9 0 1 0 20.6 14.6Z" />
+      <circle cx="17.4" cy="5.4" r="1.15" />
+      <circle cx="20.9" cy="8.6" r="0.8" />
     </svg>
   );
 }
@@ -76,8 +73,8 @@ export function ThemeToggle({
   variant = "icon",
   className = "",
 }: {
-  /** icon: round icon button · row: sidebar row with a label · floating: fixed corner button */
-  variant?: "icon" | "row" | "floating";
+  /** header: labelled pill · icon: round icon button · row: sidebar row · floating: fixed corner button */
+  variant?: "header" | "icon" | "row" | "floating";
   className?: string;
 }) {
   const [theme, setTheme] = useState<Theme>("light");
@@ -144,6 +141,22 @@ export function ThemeToggle({
     );
   }
 
+  if (variant === "header") {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={label}
+        aria-pressed={isDark}
+        title={label}
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-outline px-3 py-2 text-[13.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft ${className}`}
+      >
+        <Icon className="h-4 w-4 shrink-0" />
+        <span>{isDark ? "نهاري" : "ليلي"}</span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -151,9 +164,8 @@ export function ThemeToggle({
       aria-label={label}
       aria-pressed={isDark}
       title={label}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline text-primary transition-colors hover:border-primary hover:bg-primary-soft ${className}`}
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline text-primary transition-colors hover:border-primary hover:bg-primary-soft ${className}`}
     >
-      {/* mounted guard keeps the icon stable through hydration */}
       {mounted ? <Icon /> : <MoonIcon />}
     </button>
   );
