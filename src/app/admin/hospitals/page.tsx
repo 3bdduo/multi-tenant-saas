@@ -102,12 +102,12 @@ export default function AdminHospitalsPage() {
           <table className="w-full text-sm min-w-[700px]">
             <thead>
               <tr className="border-b border-border bg-surface-raised text-text-secondary">
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-right whitespace-nowrap">الاسم</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">البريد الإلكتروني</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">الهاتف</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">الاشتراك</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">تاريخ الانتهاء</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">إجراءات</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-right whitespace-nowrap">الاسم</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">البريد الإلكتروني</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">الهاتف</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">الاشتراك</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">تاريخ الانتهاء</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">إجراءات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

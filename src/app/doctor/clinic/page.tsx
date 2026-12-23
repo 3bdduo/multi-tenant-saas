@@ -40,7 +40,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex flex-col gap-0.5 py-3 border-b border-border/40 last:border-0">
-      <span className="text-[11px] font-extrabold uppercase tracking-wider text-text-secondary">
+      <span className="text-[11px] font-extrabold uppercaser text-text-secondary">
         {label}
       </span>
       <span className={`text-sm font-semibold ${accent ? "text-accent font-bold" : "text-text-primary"}`}>
@@ -854,7 +854,7 @@ export default function DoctorClinicPage() {
                       const url = `${window.location.origin}/clinics/${form._id}`;
                       navigator.clipboard.writeText(url).then(() => {
                         const btn = document.getElementById("copy-link-btn");
-                        if (btn) { btn.textContent = "تم النسخ ✓"; setTimeout(() => { btn.textContent = "نسخ رابط الحجز"; }, 2000); }
+                        if (btn) { btn.textContent = "تم النسخ"; setTimeout(() => { btn.textContent = "نسخ رابط الحجز"; }, 2000); }
                       });
                     }}
                     id="copy-link-btn"

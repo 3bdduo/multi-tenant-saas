@@ -124,7 +124,7 @@ export function Logo({
             <div className="flex flex-col items-center gap-1.5">
               <div className="flex items-center gap-2">
                 <span className="font-display font-black text-2xl text-text-primary">نبض</span>
-                <span className="text-sm font-extrabold uppercase tracking-[0.2em] text-primary">NABD</span>
+                <span className="text-sm font-extrabold uppercase text-primary">NABD</span>
               </div>
               <p className="text-sm font-bold text-primary">
                 رعاية طبية متكاملة — Healthcare Platform
@@ -171,15 +171,15 @@ export function Logo({
           <div className="flex flex-col text-right leading-none">
             <div className="flex items-center gap-1.5">
               <span
-                className={`font-display font-extrabold tracking-tight text-text-primary ${textSizes[size]}`}
+                className={`font-display font-extrabold text-text-primary ${textSizes[size]}`}
               >
                 نبض
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary opacity-90">
+              <span className="text-[11px] font-bold uppercaser text-primary opacity-90">
                 Nabd
               </span>
             </div>
-            <span className="text-[11px] font-semibold text-text-secondary tracking-normal mt-1">
+            <span className="text-[11px] font-semibold text-text-secondary mt-1">
               رعاية متكاملة
             </span>
           </div>

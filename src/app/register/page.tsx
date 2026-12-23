@@ -6,7 +6,6 @@ import { DoctorRegisterForm } from "./DoctorRegisterForm";
 import { HospitalRegisterForm } from "./HospitalRegisterForm";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { QuickNav } from "@/components/layout/QuickNav";
@@ -38,7 +37,6 @@ function RegisterContent() {
         <QuickNav className="mb-0" />
       </div>
       <div className="absolute top-4 sm:top-6 z-20" style={{ insetInlineEnd: "1rem" }}>
-        <ThemeToggle />
       </div>
       <Card glass vibrant className="w-full max-w-lg animate-scale-in-slow p-5 sm:p-8 border-primary/20 shadow-md">
         <div className="flex flex-col items-center text-center">

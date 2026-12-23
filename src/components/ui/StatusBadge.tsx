@@ -14,7 +14,7 @@ export function StatusBadge({ status }: { status: string }) {
     waitlisted: "قائمة انتظار",
   };
   return (
-    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${map[status] ?? "bg-secondary text-secondary-foreground border border-border"}`}>
+    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${map[status] ?? "bg-secondary text-secondary-foreground border border-border"}`}>
       {labels[status] ?? status}
     </span>
   );

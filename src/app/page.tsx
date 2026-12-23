@@ -2,200 +2,257 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { Logo, NabdLogoIcon } from "@/components/ui/Logo";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Medical Specialties Data (Top demanded clinical specialties)
+   Landing page — cream / light green / deep green
+   Reference: approved mockup (Nabd "مرج")
 ───────────────────────────────────────────────────────────────────────────── */
+
+const HERO_IMAGE =
+  "https://images.pexels.com/photos/39192382/pexels-photo-39192382.jpeg?auto=compress&cs=tinysrgb&w=1400";
+const STEPS_IMAGE =
+  "https://images.unsplash.com/photo-1665231795856-769fb08a90bc?w=1100&q=75&auto=format&fit=crop";
+
 const SPECIALTIES = [
   {
-    id: "internal",
     title: "باطنة وجهاز هضمي",
     desc: "تشخيص وعلاج الأمراض الباطنية والمزمنة ومتابعة السكري والضغط",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" />
-        <path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z" />
-        <path d="M12 7v10" />
-      </svg>
-    ),
-    badge: "الأكثر طلباً",
-    color: "primary",
+    tag: "الأكثر طلباً",
+    icon: <path d="M3 12h4l2-4 3 8 2-4h7" />,
   },
   {
-    id: "pediatrics",
     title: "طب الأطفال وحديثي الولادة",
     desc: "رعاية شاملة لصحة الطفل، جداول التطعيمات، ومتابعة النمو البدني",
+    tag: "رعاية وقائية",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="8" r="5" />
-        <path d="M20 21a8 8 0 1 0-16 0" />
-        <path d="M10 8h4" />
-      </svg>
+      <>
+        <circle cx="12" cy="8" r="3" />
+        <path d="M6.5 20c0-3 2.5-5.5 5.5-5.5S17.5 17 17.5 20" />
+      </>
     ),
-    badge: "رعاية وقائية",
-    color: "accent",
   },
   {
-    id: "cardiology",
     title: "أمراض القلب والأوعية",
     desc: "فحوصات تخطيط القلب، قياس الإجهاد، ومتابعة صحة الشرايين وضغط الدم",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-      </svg>
-    ),
-    badge: "استشاريون معتمدون",
-    color: "danger",
+    tag: "استشاريون معتمدون",
+    icon: <path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 3.6c0 5-7 9.4-7 9.4z" />,
   },
   {
-    id: "orthopedics",
     title: "جراحة العظام والمفاصل",
     desc: "علاج آلام المفاصل والعمود الفقري وإصابات الملاعب والكسور والتأهيل",
+    tag: "متاح الآن",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2v20" />
-        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-      </svg>
+      <>
+        <path d="M4.5 6.5 6.5 4.5l3 3-2 2 5 5 2-2 3 3-2 2" />
+        <circle cx="18" cy="6" r="1.6" />
+        <circle cx="6" cy="18" r="1.6" />
+      </>
     ),
-    badge: "متاح الآن",
-    color: "secondary",
   },
   {
-    id: "ophthalmology",
     title: "طب وجراحة العيون",
     desc: "فحص قاع العين، قياس النظر، تصحيح الإبصار بالليزر، وعلاج المياه البيضاء",
+    tag: "تقنيات حديثة",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
+      <>
+        <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z" />
+        <circle cx="12" cy="12" r="2.4" />
+      </>
     ),
-    badge: "أحدث التقنيات",
-    color: "primary",
   },
   {
-    id: "dentistry",
     title: "طب وجراحة الأسنان",
     desc: "علاج الجذور، زراعة الأسنان، تقويم الفكين، وجلسات التنظيف والتبييض",
+    tag: "عناية متكاملة",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3c-4.4 0-8 3.6-8 8 0 4.1 3.5 7.1 5 10 1 .5 2 .5 3 0 1.5-2.9 5-5.9 5-10 0-4.4-3.6-8-8-8z" />
-        <path d="M9 10h6" />
-      </svg>
+      <path d="M7 3.5c-2 0-3.5 1.6-3.5 3.6 0 3 1.2 4 1.6 6.3.3 1.8.4 4.4 1.5 4.4 1.1 0 1-3.5 2.4-3.5s1.3 3.5 2.4 3.5c1.1 0 1.2-2.6 1.5-4.4.4-2.3 1.6-3.3 1.6-6.3 0-2-1.5-3.6-3.5-3.6-1.2 0-1.5.5-2 .5s-.8-.5-2-.5z" />
     ),
-    badge: "عناية متكاملة",
-    color: "accent",
   },
   {
-    id: "neurology",
     title: "المخ والأعصاب",
     desc: "تشخيص وعلاج الصداع المزمن، اضطرابات النوم، والاعتلال العصبي الحركي",
+    tag: "فحوصات دقيقة",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-5.04Z" />
-        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-5.04Z" />
-      </svg>
+      <>
+        <path d="M12 5.5a3.5 3.5 0 0 1 3.5 3.5c0 1 .5 1.5 1.2 2 .9.6 1.3 1.4 1.3 2.5 0 2-1.6 3.5-3.6 3.5h-4.8C7.6 17 6 15.5 6 13.5c0-1.1.4-1.9 1.3-2.5.7-.5 1.2-1 1.2-2A3.5 3.5 0 0 1 12 5.5z" />
+        <path d="M12 5.5V3" />
+      </>
     ),
-    badge: "فحوصات دقيقة",
-    color: "secondary",
   },
   {
-    id: "obgyn",
     title: "النساء والولادة",
     desc: "متابعة دورية للحمل، رعاية ما قبل الولادة، وفحوصات السونار رباعي الأبعاد",
+    tag: "رعاية مستمرة",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-        <path d="M12 17v4" />
-        <path d="M10 19h4" />
-      </svg>
+      <>
+        <circle cx="12" cy="8" r="3.6" />
+        <path d="M12 11.6v7.4M9 16.5h6" />
+      </>
     ),
-    badge: "رعاية مستمرة",
-    color: "accent",
   },
 ];
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   Clinical Core Capabilities / Ecosystem Features
-───────────────────────────────────────────────────────────────────────────── */
-const CLINICAL_FEATURES = [
+const TRUST_BAR = [
+  { value: "24/7", label: "استجابة طبية" },
+  { value: "256-bit", label: "تشفير البيانات" },
+  { value: "QR", label: "روشتات موثقة" },
+  { value: "HIPAA", label: "معايير عالمية" },
+];
+
+const PORTALS = [
   {
-    title: "السجل الطبي الموحد (Unified EMR)",
-    desc: "ملف صحي رقمي ذكي مشفر يرافق المريض في كافة المنشآت الطبية، مسجلاً الفحوصات والتشخيصات والحساسية الدوائية لضمان سلامة العلاج.",
-    badge: "معايير HIPAA",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-        <polyline points="14 2 14 8 20 8" />
-        <path d="M12 18v-6" />
-        <path d="M9 15h6" />
-      </svg>
-    ),
+    pill: "استجابة فورية 24/7",
+    title: "الطوارئ وبلاغات الحالات الحرجة",
+    desc: "أرسل تقرير حالة طارئة عاجل للمستشفيات مع الموقع والتفاصيل الحيوية، أو تابع حالة بلاغك السابقة برمز التتبع.",
+    links: [
+      { label: "إرسال تقرير طوارئ فوري", href: "/emergency-report" },
+      { label: "متابعة حالة بلاغ طوارئ", href: "/emergency-track" },
+    ],
   },
   {
-    title: "إدارة الانتظار والكشف الذكي (Smart Queue)",
+    pill: "حجز فوري ومتابعة صحية",
+    title: "بوابة المرضى والحجوزات",
+    desc: "تصفح الأطباء والعيادات، احجز موعدك دون انتظار، واطلع على ملفك الطبي والروشتات الإلكترونية.",
+    links: [
+      { label: "احجز كشف أونلاين", href: "/clinics" },
+      { label: "تسجيل الدخول", href: "/login" },
+      { label: "حساب مريض جديد", href: "/register?type=patient" },
+    ],
+  },
+  {
+    pill: "إدارة العيادة والممارسات الطبية",
+    title: "بوابة الأطباء والعيادات",
+    desc: "لوحة قيادة لإدارة كشوفات العيادة، تنظيم طابور الكشف، كتابة الروشتة الإلكترونية، وأرشفة ملفات المرضى.",
+    links: [
+      { label: "تسجيل دخول الطبيب", href: "/login" },
+      { label: "انضم كطبيب جديد للمنظومة", href: "/register?type=doctor" },
+    ],
+  },
+  {
+    pill: "منظومة المستشفيات المركزية",
+    title: "بوابة المستشفيات والمنشآت",
+    desc: "استقبال حالات الطوارئ والإسعاف المحولة فورياً، توزيع الأسرة والأقسام التخصصية، وتنسيق العمليات الجراحية.",
+    links: [
+      { label: "بوابة دخول المستشفى", href: "/login" },
+      { label: "تسجيل منشأة طبية جديدة", href: "/register?type=hospital" },
+    ],
+  },
+];
+
+const INFRASTRUCTURE = [
+  {
+    num: "01",
+    tag: "معايير HIPAA",
+    title: "السجل الطبي الموحد",
+    desc: "ملف صحي رقمي مشفر يرافق المريض في كافة المنشآت الطبية، مسجلاً الفحوصات والتشخيصات والحساسية الدوائية لضمان سلامة العلاج.",
+  },
+  {
+    num: "02",
+    tag: "تحديث لحظي",
+    title: "إدارة الانتظار والكشف الذكي",
     desc: "نظام جدولة لحظي للمواعيد مع مؤشرات انتظار ديناميكية، تحديثات دور الكشف، وإشعار المريض قبل موعده لتقليص زمن الانتظار بنسبة 60%.",
-    badge: "تحديث لحظي",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    ),
   },
   {
-    title: "الروشتة والتقارير الرقمية المعتمدة (E-Prescriptions)",
+    num: "03",
+    tag: "موثقة برمز QR",
+    title: "الروشتة والتقارير الرقمية المعتمدة",
     desc: "إصدار وصفات دوائية واضحة مشفرة برمز QR تمنع الأخطاء الدوائية وتسهل صرف العلاج مع أرشيف فوري لكل الاستشارات السابقة.",
-    badge: "موثقة برمز QR",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
   },
   {
-    title: "منظومة الطوارئ والفرز الطبي (Tele-Triage)",
+    num: "04",
+    tag: "استجابة أقل من 3 دقائق",
+    title: "منظومة الطوارئ والفرز الطبي",
     desc: "بروتوكول تصنيف طبي عاجل لحالات الحوادث والإسعاف مع رمز تتبع لحظي وإشعار استباقي للمستشفى المستقبِل لتجهيز غرفة الطوارئ.",
-    badge: "استجابة < 3 دقائق",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-      </svg>
-    ),
   },
   {
+    num: "05",
+    tag: "ربط متكامل",
     title: "تنسيق العمليات الجراحية والاستشارات",
     desc: "حجز غرف العمليات، متابعة الأسرة المتاحة، وجدولة الفرق الطبية المشتركة بين العيادات الخارجية وأقسام المستشفيات المركزية.",
-    badge: "ربط متكامل",
+  },
+  {
+    num: "06",
+    tag: "تشفير 256-bit",
+    title: "حماية الخصوصية وتشفير البيانات الطبية",
+    desc: "تشفير سحابي 256-bit وصلاحيات وصول دقيقة حسب الدور الطبي، تضمن سرية المعلومات الصحية للمريض وفق أعلى الممارسات العالمية.",
+  },
+];
+
+const PATIENT_STEPS = [
+  {
+    title: "ابحث واختر العيادة",
+    desc: "تصفح التخصصات الطبية، قارن بين مواعيد الأطباء، واطلع على أسعار الكشف وتفاصيل العيادة.",
+  },
+  {
+    title: "احجز موعدك فورياً",
+    desc: "حدد اليوم والوقت المناسب بضغطة زر، وتلقَّ رسالة تأكيد الحجز وإشعاراً تذكيرياً بموعد الكشف وترتيبك في الطابور.",
+  },
+  {
+    title: "احضر الكشف واستلم روشتتك",
+    desc: "احضر استشارتك بدون طوابير، واحصل على روشتتك الطبية الرقمية المعتمدة محفوظة في ملفك الصحي مدى الحياة.",
+  },
+];
+
+const PROVIDER_STEPS = [
+  {
+    title: "سجّل واعتمد منشأتك",
+    desc: "أنشئ حساب طبيب أو مستشفى، وأدخل بيانات الترخيص والتخصص لتفعيل حسابك في المنظومة الطبية المعتمدة.",
+  },
+  {
+    title: "اضبط مواعيدك وخدماتك",
+    desc: "حدد أوقات العمل الأسبوعية، رسوم الاستشارات، وسعة الكشوفات اليومية مع نظام حجز يمنع التضارب.",
+  },
+  {
+    title: "أدر الكشوفات والسجلات",
+    desc: "استقبل المرضى، أصدر الروشتات الإلكترونية برمز QR، وتابع تقارير أداء العيادة وحالات الطوارئ المحولة.",
+  },
+];
+
+const TRUST_POINTS = [
+  {
+    title: "سرية السجلات الطبية",
+    desc: "تشفير كامل وحماية لبيانات المريض",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3l7 7M21 3l-7 7M7 10l-4 4a2 2 0 0 0 0 3l1 1a2 2 0 0 0 3 0l4-4M17 10l4 4a2 2 0 0 1 0 3l-1 1a2 2 0 0 1-3 0l-4-4" />
-        <circle cx="12" cy="12" r="1.3" fill="currentColor" />
-      </svg>
+      <>
+        <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+      </>
     ),
   },
   {
-    title: "حماية الخصوصية وتشفير البيانات الطبية",
-    desc: "تشفير سحابي 256-bit وصلاحيات وصول دقيقة حسب الدور الطبي، تضمن سرية المعلومات الصحية للمريض وفق أعلى الممارسات العالمية.",
-    badge: "تشفير بنكي 256-bit",
+    title: "كوادر طبية معتمدة",
+    desc: "أطباء واستشاريون مرخصون رسمياً",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
+      <>
+        <circle cx="12" cy="9" r="4" />
+        <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" />
+      </>
+    ),
+  },
+  {
+    title: "استجابة سريعة 24/7",
+    desc: "نظام استغاثة وطوارئ دائم الجاهزية",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </>
+    ),
+  },
+  {
+    title: "روشتات معتمدة بـ QR",
+    desc: "سهولة الصرف والتحقق الرقمي",
+    icon: (
+      <>
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="6" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <path d="M14 14h3v3h-3zM19 19h1.5" />
+      </>
     ),
   },
 ];
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   Medical FAQs Data
-───────────────────────────────────────────────────────────────────────────── */
 const FAQS = [
   {
     q: "كيف يمكنني حجز موعد كشف في إحدى العيادات المتاحة؟",
@@ -203,994 +260,708 @@ const FAQS = [
   },
   {
     q: "هل بياناتي وسجلاتي الطبية مشفرة ومحمية؟",
-    a: "نعم، كافة السجلات الطبية والروشتات والفحوصات في منصة نبض مشفرة طبقاً لأعلى معايير الأمان الصحي (HIPAA Ready) بتشفير 256-bit، ولا يمكن لأي طرف الاطلاع عليها إلا بإذن الطبيب المعالج أو المريض نفسه.",
+    a: "تُحفظ السجلات الطبية بتشفير 256-bit مع صلاحيات وصول محددة حسب الدور الطبي، ولا يصل إلى الملف إلا الطبيب المعالج والجهة المرخصة.",
   },
   {
-    q: "كيف تعمل خدمة متابعة الطوارئ (Emergency Tracking)؟",
-    a: "عند تقديم بلاغ طوارئ جديد عبر المنصة، يتم إنشاء كود تتبع فريد (Tracking Code). يتيح هذا الرمز للمريض وذويه متابعة حالة البلاغ لحظياً ومعرفة المستشفى المستقبِل وزمن وصول الإسعاف واستعداد الطاقم الطبي.",
+    q: "كيف تعمل خدمة متابعة الطوارئ؟",
+    a: "عند إرسال بلاغ طوارئ يصدر النظام كود تتبع لحظي، يمكنك من خلاله متابعة حالة البلاغ والمستشفى المستقبِل حتى وصول الحالة.",
   },
   {
     q: "كيف يمكن لطبيب أو عيادة أو مستشفى الانضمام لمنصة نبض؟",
-    a: "يمكن التسجيل بسهولة عبر اختيار بوابة التسجيل المناسبة (تسجيل طبيب / تسجيل مستشفى)، وتعبئة بيانات الترخيص والتخصصات. بعد المراجعة السريعة يتم تفعيل لوحة التحكم لجدولة المواعيد واستقبال المرضى فورياً.",
+    a: "من خلال بوابة الانضمام في صفحة الأطباء أو المستشفيات، تُسجَّل بيانات المنشأة والتراخيص ثم تُفعَّل الحسابات بعد المراجعة.",
   },
   {
     q: "هل يمكنني إلغاء أو تعديل موعد الكشف بعد تأكيده؟",
-    a: "بالتأكيد، من خلال بوابة المريض يمكنك استعراض قائمة حجوزاتك، تعديل الوقت المتاح، أو الإلغاء بكل سهولة مع إشعار العيادة تلقائياً لتحديث قائمة الانتظار.",
+    a: "نعم، يمكن تعديل الموعد أو إلغاؤه من صفحة حجوزاتك قبل موعد الكشف، ويصلك تأكيد بالتغيير على الفور.",
   },
 ];
 
+const NAV = [
+  { label: "الرئيسية", href: "/" },
+  { label: "تصفح العيادات", href: "/clinics" },
+  { label: "التخصصات الطبية", href: "#specialties" },
+  { label: "البوابات والخدمات", href: "#portals" },
+  { label: "منظومة نبض", href: "#infrastructure" },
+  { label: "كيف تعمل؟", href: "#how" },
+  { label: "الأسئلة الشائعة", href: "#faq" },
+];
+
+/* ── Small building blocks ─────────────────────────────────────────────── */
+
+function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDark?: boolean }) {
+  return (
+    <span
+      className={`mb-4 inline-flex items-center gap-2.5 text-[13.5px] font-semibold ${
+        onDark ? "text-band" : "text-primary"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`block h-0.5 w-5 rounded-full ${onDark ? "bg-[#D9B98F]" : "bg-accent"}`}
+      />
+      {children}
+    </span>
+  );
+}
+
+function SectionHead({
+  eyebrow,
+  title,
+  desc,
+  id,
+}: {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  id: string;
+}) {
+  return (
+    <div className="mx-auto mb-14 max-w-[660px] text-center">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2
+        id={id}
+        className="text-[clamp(28px,2.7vw,38px)] font-bold leading-[1.42] text-text-primary"
+      >
+        {title}
+      </h2>
+      <p className="mt-3.5 text-[17px] leading-[1.9] text-text-muted">{desc}</p>
+    </div>
+  );
+}
+
+function IconBox({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="mb-4 grid h-[42px] w-[42px] place-items-center rounded-xl bg-band text-primary">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+    </span>
+  );
+}
+
+function Brand({ size = "md" }: { size?: "sm" | "md" }) {
+  const mark = size === "sm" ? "h-8 w-8" : "h-[38px] w-[38px]";
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className={`grid ${mark} place-items-center rounded-xl bg-primary text-band`}>
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 12h3.5l2-5 3 10 2.5-5H21" />
+        </svg>
+      </span>
+      <span className="flex flex-col leading-[1.1]">
+        <strong className="font-display text-[19px] font-extrabold text-text-primary">نبض</strong>
+        <span className="text-[11px] text-text-muted">Nabd</span>
+      </span>
+    </span>
+  );
+}
+
+function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-primary"
+    >
+      {children}
+      <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-1">
+        ←
+      </span>
+    </Link>
+  );
+}
+
+/* ── Page ──────────────────────────────────────────────────────────────── */
+
 export default function LandingPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [howItWorksTab, setHowItWorksTab] = useState<"patient" | "provider">("patient");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [tab, setTab] = useState<"patient" | "provider">("patient");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const steps = tab === "patient" ? PATIENT_STEPS : PROVIDER_STEPS;
 
   return (
-    <div className="min-h-screen relative overflow-hidden transition-colors duration-500 ease-silky">
-      {/* Background ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[640px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(var(--color-primary-rgb),0.18),transparent_75%)] -z-10"
-      />
+    <div className="min-h-screen bg-bg text-text-secondary">
+      {/* ── Header ── */}
+      <header className="sticky top-0 z-40 border-b border-[#EDE6D5] bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-7 px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="نبض — الصفحة الرئيسية">
+            <Brand />
+          </Link>
 
-
-      {/* ── 2. Comprehensive Navigation Header ── */}
-      <header
-        className="sticky top-0 z-40 w-full px-4 py-2.5 sm:px-6 sm:py-3 backdrop-blur-xl transition-all duration-300 md:px-8 border-b"
-        style={{
-          background: "var(--color-header-bg)",
-          borderBottomColor: "var(--color-header-border)",
-        }}
-      >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 sm:gap-4">
-          {/* Brand Logo */}
-          <div className="flex items-center gap-3 xl:gap-5 min-w-0">
-            <Logo size="md" />
-
-            {/* Desktop Navigation Links — active on xl (>= 1280px) to prevent any header overflow */}
-            <nav className="hidden xl:flex items-center flex-nowrap gap-1 text-xs xl:text-sm font-semibold text-text-secondary" aria-label="روابط الموقع الرئيسية">
-              <Link
-                href="/"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-primary font-bold bg-primary/10 transition-colors"
-              >
-                الرئيسية
+          <nav className="ms-2 hidden items-center gap-[17px] text-[14px] text-text-secondary xl:flex">
+            {NAV.map((item) => (
+              <Link key={item.label} href={item.href} className="whitespace-nowrap hover:text-primary">
+                {item.label}
               </Link>
-              <Link
-                href="/clinics"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                تصفح العيادات
-              </Link>
-              <a
-                href="#specialties"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                التخصصات الطبية
-              </a>
-              <a
-                href="#portals"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                البوابات والخدمات
-              </a>
-              <a
-                href="#features"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                منظومة نبض
-              </a>
-              <a
-                href="#how-it-works"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                كيف تعمل؟
-              </a>
-              <a
-                href="#faq"
-                className="whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl hover:text-primary hover:bg-primary-soft transition-colors"
-              >
-                الأسئلة الشائعة
-              </a>
-            </nav>
-          </div>
+            ))}
+          </nav>
 
-          {/* Header Action Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <ThemeToggle />
-
-            {/* Login / Auth Portal link */}
-            <Link href="/login" className="hidden sm:inline-flex">
-              <Button variant="outline" size="sm" className="font-bold whitespace-nowrap text-xs sm:text-sm">
-                تسجيل الدخول
-              </Button>
+          <div className="ms-auto flex items-center gap-2.5">
+            <Link
+              href="/login"
+              className="hidden rounded-full border border-[#BFD0AE] px-4 py-2.5 text-[14.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06] sm:inline-flex"
+            >
+              تسجيل الدخول
             </Link>
-
-            {/* Mobile / Tablet Hamburger Button (shown below xl) */}
+            <Link
+              href="/clinics"
+              className="hidden rounded-full bg-primary px-4 py-2.5 text-[14.5px] font-semibold text-surface transition-colors hover:bg-primary-hover sm:inline-flex"
+            >
+              احجز كشفك الآن
+            </Link>
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
               aria-label="فتح القائمة الرئيسية"
-              aria-expanded={mobileMenuOpen}
-              className="xl:hidden flex h-9 w-9 items-center justify-center rounded-xl border border-border/80 text-text-secondary hover:text-primary hover:bg-primary-soft transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-[#E4DCC9] text-primary xl:hidden"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
           </div>
         </div>
-      </header>
 
-      {/* ── Mobile Navigation Drawer ── */}
-      {mobileMenuOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-50 bg-bg/60 backdrop-blur-sm xl:hidden animate-fade-in"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="قائمة التصفح للجوال"
-            className="fixed top-0 z-50 h-full w-80 max-w-[85vw] p-5 flex flex-col justify-between xl:hidden shadow-2xl animate-slide-in-right"
-            style={{
-              insetInlineStart: 0,
-              background: "var(--color-surface)",
-              borderInlineEnd: "1px solid var(--color-header-border)",
-            }}
-          >
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border/60">
-                <Logo size="sm" />
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="إغلاق القائمة"
-                  className="h-9 w-9 flex items-center justify-center rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Mobile Drawer Links */}
-              <nav className="flex flex-col gap-1 text-sm font-semibold" aria-label="روابط الجوال">
+        {menuOpen && (
+          <div className="border-t border-[#EDE6D5] bg-surface px-4 py-4 xl:hidden">
+            <nav className="flex flex-col gap-1 text-[15px]">
+              {NAV.map((item) => (
                 <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-primary/10 text-primary font-bold"
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 hover:bg-band hover:text-primary"
                 >
-                  الرئيسية
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/emergency-report"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 rounded-lg px-3 py-2.5 font-semibold text-danger hover:bg-danger/[0.08]"
+              >
+                إرسال تقرير طوارئ
+              </Link>
+              <div className="mt-3 flex gap-2">
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 rounded-full border border-[#BFD0AE] px-4 py-2.5 text-center text-[14.5px] font-semibold text-primary"
+                >
+                  تسجيل الدخول
                 </Link>
                 <Link
                   href="/clinics"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1 rounded-full bg-primary px-4 py-2.5 text-center text-[14.5px] font-semibold text-surface"
                 >
-                  تصفح العيادات والمواعيد
+                  احجز كشفك الآن
                 </Link>
-                <a
-                  href="#specialties"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  التخصصات الطبية
-                </a>
-                <a
-                  href="#portals"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  البوابات والأنظمة
-                </a>
-                <a
-                  href="#features"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  منظومة نبض
-                </a>
-                <a
-                  href="#how-it-works"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  كيف تعمل المنصة؟
-                </a>
-                <a
-                  href="#faq"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl text-text-secondary hover:bg-primary-soft hover:text-primary transition-colors"
-                >
-                  الأسئلة الشائعة
-                </a>
-                <Link
-                  href="/emergency-report"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-danger/10 text-danger font-bold border border-danger/20 mt-2"
-                >
-                  🚨 بلاغ طوارئ فوري
-                </Link>
-              </nav>
-            </div>
-
-            {/* Mobile Drawer Bottom Actions */}
-            <div className="pt-4 border-t border-border/60 flex flex-col gap-2.5">
-              <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="w-full">
-                <Button variant="outline" size="md" className="w-full justify-center font-bold">
-                  تسجيل الدخول للبوابات
-                </Button>
-              </Link>
-              <Link href="/clinics" onClick={() => setMobileMenuOpen(false)} className="w-full">
-                <Button variant="primary" size="md" className="w-full justify-center font-bold">
-                  حجز موعد كشف
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* ── Main Landing Body ── */}
-      <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 sm:py-12 md:px-12 md:py-14">
-        
-        {/* ── 3. Expanded Medical Hero Section ── */}
-        <section
-          aria-labelledby="hero-heading"
-          className="text-center max-w-4xl mx-auto mb-14 sm:mb-20 animate-fade-in rounded-3xl px-6 py-10 sm:py-14"
-          style={{
-            background: "linear-gradient(160deg, rgba(46,196,182,0.13) 0%, rgba(46,196,182,0.06) 50%, transparent 100%)",
-          }}
-        >
-          {/* Clinical Badge */}
-         
-
-          {/* Grand Hero Title */}
-          <h1
-            id="hero-heading"
-            className="font-brush text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[2.1] sm:leading-[2.2] text-text-primary tracking-normal py-3 overflow-visible"
-            style={{ overflow: "visible" }}
-          >
-            الرعاية الصحية الذكية تبدأ من{" "}
-            <span
-              className="gradient-text-alive font-brush inline-block px-3 pt-1 pb-3 text-4xl sm:text-6xl md:text-7xl overflow-visible align-baseline"
-              style={{ lineHeight: "1.9", overflow: "visible" }}
-            >
-              نبض | Nabd
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="mt-6 text-sm sm:text-lg md:text-xl leading-relaxed sm:leading-loose font-medium text-text-secondary max-w-3xl mx-auto">
-            منظومة رقمية تربط المرضى، نخبة الأطباء، والمستشفيات في بيئة سحابية فائقة الأمان. 
-            احجز كشفك الطبي أونلاين، تابع سجلك الصحي الموحد، وتواصل مع شبكة الطوارئ المركزية في ثوانٍ.
-          </p>
-
-          {/* Call to Actions */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <Link href="/clinics">
-              <Button variant="primary" size="lg" className="font-extrabold shadow-md px-8 py-3.5 text-base">
-                استعراض العيادات وحجز كشف
-              </Button>
-            </Link>
-            <a href="#portals">
-              <Button variant="secondary" size="lg" className="font-bold px-6 py-3.5 text-base">
-                بوابات المنظومة الطبية
-              </Button>
-            </a>
-            <Link href="/emergency-report">
-              <Button variant="danger" size="lg" className="font-extrabold px-6 py-3.5 text-base flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-surface animate-ping" />
-                <span>إرسال تقرير طوارئ</span>
-              </Button>
-            </Link>
-          </div>
-
-        </section>
-
-        {/* ── 5. Medical Specialties Interactive Grid ── */}
-        <section id="specialties" aria-labelledby="specialties-heading" className="mb-16 sm:mb-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary px-3 py-1 rounded-full bg-primary/10 mb-2">
-                <span>تغطية طبية شاملة</span>
               </div>
-              <h2 id="specialties-heading" className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-primary">
-                استكشف التخصصات الطبية المتاحة
-              </h2>
-              <p className="mt-2 text-xs sm:text-base text-text-secondary max-w-2xl">
-                اختر التخصص المطلوب لاستعراض العيادات المعتمدة، مواعيد الأطباء، وتقييمات المرضى لحجز كشفك مباشرة.
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* ── Hero ── */}
+        <section className="pt-[72px] pb-[96px]">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.02fr_.98fr] lg:gap-16 lg:px-8">
+            <div>
+              <Eyebrow>منصة طبية متكاملة</Eyebrow>
+              <h1 className="mb-[22px] text-[clamp(38px,3.7vw,54px)] font-extrabold leading-[1.36] text-text-primary">
+                الرعاية الصحية الذكية تبدأ من{" "}
+                <span className="text-primary">نبض</span>{" "}
+                <span className="whitespace-nowrap font-body text-[0.42em] font-medium text-text-muted">
+                  | Nabd
+                </span>
+              </h1>
+              <p className="max-w-[540px] text-[18px] leading-[1.95] text-text-secondary">
+                منظومة رقمية تربط المرضى والأطباء والمستشفيات في بيئة سحابية آمنة. احجز كشفك
+                الطبي أونلاين، تابع سجلك الصحي الموحد، وتواصل مع شبكة الطوارئ المركزية في ثوانٍ.
+              </p>
+              <div className="mt-[30px] flex flex-wrap items-center gap-3">
+                <Link
+                  href="/clinics"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-[15px] text-[15.5px] font-semibold text-surface transition-colors hover:bg-primary-hover"
+                >
+                  استعراض العيادات وحجز كشف
+                </Link>
+                <Link
+                  href="#portals"
+                  className="inline-flex items-center justify-center rounded-full border border-[#BFD0AE] px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
+                >
+                  بوابات المنظومة الطبية
+                </Link>
+              </div>
+              <p className="mt-[18px] text-[14.5px]">
+                <ArrowLink href="/emergency-report">إرسال تقرير طوارئ</ArrowLink>
               </p>
             </div>
 
-            <Link href="/clinics">
-              <Button variant="secondary" size="md" className="font-bold self-start md:self-auto shrink-0">
-                <span>تصفح كافة العيادات والأطباء</span>
-                <span aria-hidden="true" className="ms-1.5">←</span>
-              </Button>
-            </Link>
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={HERO_IMAGE}
+                alt="استشارة طبية داخل عيادة"
+                className="h-[360px] w-full rounded-[24px] border border-[#E4DCC9] object-cover sm:h-[452px]"
+                style={{ objectPosition: "42% 32%" }}
+              />
+
+              <div className="mt-6 w-full max-w-[300px] rounded-[18px] border border-[#E4DCC9] bg-surface p-[15px_15px_13px] shadow-[0_16px_34px_-26px_rgba(18,53,40,0.45)] sm:mt-0 sm:absolute sm:bottom-[-38px] sm:left-[-38px] sm:w-[258px]">
+                <div className="mb-3 flex items-baseline justify-between border-b border-[#EDE6D5] pb-3">
+                  <strong className="font-display text-[15px] text-text-primary">مواعيد اليوم</strong>
+                  <span className="text-[11.5px] text-text-muted">عرض الكل</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 py-[5px]">
+                  <span className="flex flex-col">
+                    <b className="text-[13px] font-semibold text-text-primary">د. يوسف حسان</b>
+                    <small className="text-[11.5px] text-text-muted">باطنة — كشف</small>
+                  </span>
+                  <time className="text-[12px] font-semibold text-primary">09:30 ص</time>
+                </div>
+                <div className="flex items-center justify-between gap-2 py-[5px]">
+                  <span className="flex flex-col">
+                    <b className="text-[13px] font-semibold text-text-primary">د. سارة منصور</b>
+                    <small className="text-[11.5px] text-text-muted">أطفال — متابعة</small>
+                  </span>
+                  <time className="text-[12px] font-semibold text-primary">10:15 ص</time>
+                </div>
+                <div className="flex items-center justify-between gap-2 py-[5px]">
+                  <span className="flex flex-col">
+                    <b className="text-[13px] font-semibold text-text-primary">د. أحمد فتحي</b>
+                    <small className="text-[11.5px] text-text-muted">أسنان — كشف</small>
+                  </span>
+                  <time className="text-[12px] font-semibold text-primary">11:00 ص</time>
+                </div>
+                <div className="mt-3 flex gap-2.5 border-t border-[#EDE6D5] pt-3">
+                  <span className="flex-1 rounded-[10px] bg-band px-2.5 py-2 text-center">
+                    <b className="block font-display text-[16px] text-deep">12</b>
+                    <span className="text-[11px] text-text-muted">مريض اليوم</span>
+                  </span>
+                  <span className="flex-1 rounded-[10px] bg-band px-2.5 py-2 text-center">
+                    <b className="block font-display text-[16px] text-deep">3</b>
+                    <span className="text-[11px] text-text-muted">في الانتظار</span>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {SPECIALTIES.map((spec) => (
-              <Link key={spec.id} href={`/clinics`} className="group block">
-                <Card
-                  hover
-                  glass
-                  className="h-full flex flex-col justify-between p-5 sm:p-6 rounded-2xl border-border/70 group-hover:border-primary/50 transition-all duration-200"
+        {/* ── Trust bar ── */}
+        <section className="border-y border-[#D6E3C8] bg-band" aria-label="مؤشرات المنصة">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {TRUST_BAR.map((item, i) => (
+              <div
+                key={item.label}
+                className={`px-5 py-[26px] text-center ${
+                  i % 2 !== 0 ? "border-s border-[#D6E3C8]" : ""
+                } ${i >= 2 ? "border-t border-[#D6E3C8] lg:border-t-0" : ""} ${
+                  i > 0 ? "lg:border-s lg:border-[#D6E3C8]" : ""
+                }`}
+              >
+                <b className="block font-display text-[26px] font-bold leading-[1.3] text-deep">
+                  {item.value}
+                </b>
+                <span className="text-[14px] text-[#47594E]">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Specialties ── */}
+        <section id="specialties" className="py-[92px]">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <SectionHead
+              id="specialties-heading"
+              eyebrow="تغطية طبية شاملة"
+              title="استكشف التخصصات الطبية المتاحة"
+              desc="اختر التخصص المطلوب لاستعراض العيادات المعتمدة، مواعيد الأطباء، وتقييمات المرضى لحجز كشفك مباشرة."
+            />
+
+            <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+              {SPECIALTIES.map((spec) => (
+                <article
+                  key={spec.title}
+                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 group-hover:scale-110 group-hover:bg-primary group-hover:text-surface transition-all duration-200">
-                        {spec.icon}
-                      </div>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-surface-raised border border-border/60 text-text-secondary">
-                        {spec.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-base sm:text-lg font-bold text-text-primary group-hover:text-primary transition-colors">
-                      {spec.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-text-secondary leading-relaxed">
-                      {spec.desc}
-                    </p>
+                  <IconBox>{spec.icon}</IconBox>
+                  <span className="mb-2 block text-[12.5px] font-semibold text-accent">{spec.tag}</span>
+                  <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{spec.title}</h3>
+                  <p className="text-[15px] leading-[1.85] text-text-muted">{spec.desc}</p>
+                  <div className="mt-4">
+                    <ArrowLink href="/clinics">عرض العيادات المتاحة</ArrowLink>
                   </div>
+                </article>
+              ))}
+            </div>
 
-                  <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs font-bold text-primary">
-                    <span>عرض العيادات المتاحة</span>
-                    <span className="transition-transform duration-150 group-hover:-translate-x-1" aria-hidden="true">
-                      ←
-                    </span>
-                  </div>
-                </Card>
+            <div className="mt-[34px] text-center">
+              <Link
+                href="/clinics"
+                className="inline-flex items-center justify-center rounded-full border border-[#BFD0AE] px-6 py-[15px] text-[15.5px] font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/[0.06]"
+              >
+                تصفح كافة العيادات والأطباء
               </Link>
-            ))}
+            </div>
           </div>
         </section>
 
-        {/* ── 6. The 4 Specialized Portals Grid (Enhanced) ── */}
-        <section id="portals" aria-labelledby="portals-heading" className="mb-16 sm:mb-24">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary px-3 py-1 rounded-full bg-primary/10 mb-2">
-              <span>بوابات الأنظمة الذكية</span>
-            </div>
-            <h2 id="portals-heading" className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-primary">
-              بوابات مخصصة لكل أطراف الرعاية الصحية
-            </h2>
-            <p className="mt-2 text-xs sm:text-base text-text-secondary">
-              سواء كنت مريضاً يبحث عن أفضل رعاية، أو طبيباً يدير عيادته، أو مستشفى ينسق أقسام الطوارئ، صُممت نبض لخدمتك.
-            </p>
-          </div>
+        {/* ── Portals ── */}
+        <section id="portals" className="bg-band py-[92px]">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <SectionHead
+              id="portals-heading"
+              eyebrow="بوابات الأنظمة الذكية"
+              title="بوابات مخصصة لكل أطراف الرعاية الصحية"
+              desc="سواء كنت مريضاً يبحث عن رعاية، أو طبيباً يدير عيادته، أو مستشفى ينسق أقسام الطوارئ، صُممت نبض لخدمتك."
+            />
 
-          <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 max-w-5xl mx-auto">
-            {/* 1. Emergency & Cases Card */}
-            <Card
-              glass
-              className="group relative flex flex-col justify-between p-6 sm:p-8 min-h-[440px] rounded-3xl !border-danger/30 hover:!border-danger/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_-22px_rgba(var(--color-danger-rgb),0.5)] shadow-sm"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="pulse-ring-host rounded-2xl mb-4 sm:mb-6">
-                  <span className="pulse-ring text-danger" />
-                  <span className="pulse-ring text-danger" style={{ animationDelay: "1.3s" }} />
-                  <div className="animate-heartbeat flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-danger/15 border border-danger/30 text-danger shadow-xs backdrop-blur-md transition-all duration-300 group-hover:scale-105">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="mb-2 inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-danger/10 text-danger border border-danger/20">
-                  استجابة فورية 24/7
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary mb-2">
-                  الطوارئ وبلاغات الحالات الحرجة
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-text-secondary max-w-md">
-                  أرسل تقرير حالة طارئة عاجل للمستشفيات مع الموقع والتفاصيل الحيوية، أو تابع حالة بلاغك السابقة برمز التتبع.
-                </p>
-
-                {/* Micro Capabilities */}
-                <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-danger">
-                  <span className="rounded-lg bg-danger/10 px-2.5 py-1 border border-danger/20">تحويل فوري لأقرب مستشفى</span>
-                  <span className="rounded-lg bg-danger/10 px-2.5 py-1 border border-danger/20">كود تتبع لحظي</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 w-full">
-                <div className="w-full h-px bg-gradient-to-r from-transparent via-danger/30 to-transparent mb-1" />
-                <Link href="/emergency-report" className="w-full">
-                  <Button variant="danger" size="lg" className="w-full justify-center text-sm font-bold">
-                    إرسال تقرير طوارئ فوري
-                  </Button>
-                </Link>
-                <Link href="/emergency-track" className="w-full">
-                  <Button variant="secondary" size="lg" className="w-full justify-center text-sm font-semibold">
-                    متابعة حالة بلاغ طوارئ
-                  </Button>
-                </Link>
-              </div>
-            </Card>
-
-            {/* 2. Patients & Bookings Card */}
-            <Card
-              glass
-              className="group relative flex flex-col justify-between p-6 sm:p-8 min-h-[440px] rounded-3xl !border-primary/30 hover:!border-primary/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_-22px_rgba(var(--color-primary-rgb),0.5)] shadow-sm"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="pulse-ring-host rounded-2xl mb-4 sm:mb-6">
-                  <span className="pulse-ring text-primary" />
-                  <span className="pulse-ring text-primary" style={{ animationDelay: "1.3s" }} />
-                  <div className="animate-heartbeat flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-primary/15 border border-primary/30 text-primary shadow-xs backdrop-blur-md transition-all duration-300 group-hover:scale-105">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="mb-2 inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-primary/10 text-primary border border-primary/20">
-                  حجز فوري ومتابعة صحية
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary mb-2">
-                  بوابة المرضى والحجوزات
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-text-secondary max-w-md">
-                  تصفح أفضل الأطباء والعيادات، احجز موعدك دون انتظار، واطلع على ملفك الطبي والروشتات الإلكترونية بكل أمان.
-                </p>
-
-                <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-primary">
-                  <span className="rounded-lg bg-primary/10 px-2.5 py-1 border border-primary/20">ملف طبي مدى الحياة</span>
-                  <span className="rounded-lg bg-primary/10 px-2.5 py-1 border border-primary/20">تنبيهات المواعيد</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 w-full">
-                <div className="w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-1" />
-                <Link href="/clinics" className="w-full">
-                  <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold">
-                    احجز كشف أونلاين
-                  </Button>
-                </Link>
-                <div className="grid grid-cols-2 gap-2">
-                  <Link href="/login" className="w-full">
-                    <Button variant="secondary" size="md" className="w-full justify-center text-xs font-bold">
-                      تسجيل الدخول
-                    </Button>
-                  </Link>
-                  <Link href="/register?type=patient" className="w-full">
-                    <Button variant="outline" size="md" className="w-full justify-center text-xs font-semibold">
-                      حساب مريض جديد
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </Card>
-
-            {/* 3. Doctors & Clinics Card */}
-            <Card
-              glass
-              className="group relative flex flex-col justify-between p-6 sm:p-8 min-h-[440px] rounded-3xl !border-accent/30 hover:!border-accent/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_-22px_rgba(var(--color-accent-rgb),0.5)] shadow-sm"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="pulse-ring-host rounded-2xl mb-4 sm:mb-6">
-                  <span className="pulse-ring text-accent" />
-                  <span className="pulse-ring text-accent" style={{ animationDelay: "1.3s" }} />
-                  <div className="animate-heartbeat flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-accent/15 border border-accent/30 text-accent shadow-xs backdrop-blur-md transition-all duration-300 group-hover:scale-105">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4.5 3h15" />
-                      <path d="M6 3v6a6 6 0 0 0 12 0V3" />
-                      <path d="M12 15v3a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-1" />
-                      <circle cx="18" cy="18" r="2" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="mb-2 inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-accent/10 text-accent border border-accent/20">
-                  إدارة العيادة والممارسات الطبية
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary mb-2">
-                  بوابة الأطباء والعيادات
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-text-secondary max-w-md">
-                  لوحة قيادة شاملة لإدارة كشوفات العيادة، تنظيم طابور الكشف، كتابة الروشتة الإلكترونية، وأرشفة ملفات المرضى بدقة.
-                </p>
-
-                <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-accent">
-                  <span className="rounded-lg bg-accent/10 px-2.5 py-1 border border-accent/20">روشتات ذكية</span>
-                  <span className="rounded-lg bg-accent/10 px-2.5 py-1 border border-accent/20">تنظيم المواعيد</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 w-full">
-                <div className="w-full h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent mb-1" />
-                <Link href="/login" className="w-full">
-                  <Button variant="vibrant" size="lg" className="w-full justify-center text-sm font-bold">
-                    تسجيل دخول الطبيب
-                  </Button>
-                </Link>
-                <Link href="/register?type=doctor" className="w-full">
-                  <Button variant="secondary" size="lg" className="w-full justify-center text-sm font-semibold">
-                    انضم كطبيب جديد للمنظومة
-                  </Button>
-                </Link>
-              </div>
-            </Card>
-
-            {/* 4. Hospitals & Facilities Card */}
-            <Card
-              glass
-              className="group relative flex flex-col justify-between p-6 sm:p-8 min-h-[440px] rounded-3xl !border-secondary/30 hover:!border-secondary/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_-22px_rgba(var(--color-secondary-rgb),0.5)] shadow-sm"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="pulse-ring-host rounded-2xl mb-4 sm:mb-6">
-                  <span className="pulse-ring text-secondary" />
-                  <span className="pulse-ring text-secondary" style={{ animationDelay: "1.3s" }} />
-                  <div className="animate-heartbeat flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-secondary/15 border border-secondary/30 text-secondary shadow-xs backdrop-blur-md transition-all duration-300 group-hover:scale-105">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 21h18" />
-                      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16" />
-                      <path d="M12 7v4" />
-                      <path d="M10 9h4" />
-                      <path d="M9 17v4" />
-                      <path d="M15 17v4" />
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="mb-2 inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-secondary/10 text-secondary border border-secondary/20">
-                  منظومة المستشفيات المركزية
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-text-primary mb-2">
-                  بوابة المستشفيات والمنشآت
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-text-secondary max-w-md">
-                  استقبال حالات الطوارئ والإسعاف المحولة فورياً، توزيع الأسرة والأقسام التخصصية، وتنسيق العمليات الجراحية المعقدة.
-                </p>
-
-                <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px] font-semibold text-secondary">
-                  <span className="rounded-lg bg-secondary/10 px-2.5 py-1 border border-secondary/20">استقبال الإسعاف</span>
-                  <span className="rounded-lg bg-secondary/10 px-2.5 py-1 border border-secondary/20">إدارة الطاقة الاستيعابية</span>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-2.5 w-full">
-                <div className="w-full h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent mb-1" />
-                <Link href="/login" className="w-full">
-                  <Button variant="primary" size="lg" className="w-full justify-center text-sm font-bold">
-                    بوابة دخول المستشفى
-                  </Button>
-                </Link>
-                <Link href="/register?type=hospital" className="w-full">
-                  <Button variant="secondary" size="lg" className="w-full justify-center text-sm font-semibold">
-                    تسجيل منشأة طبية جديدة
-                  </Button>
-                </Link>
-              </div>
-            </Card>
-          </div>
-        </section>
-
-        {/* ── 7. Integrated Clinical Ecosystem / Features ── */}
-        <section id="features" aria-labelledby="features-heading" className="mb-16 sm:mb-24">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary px-3 py-1 rounded-full bg-primary/10 mb-2">
-              <span>تقنيات الرعاية الصحية</span>
-            </div>
-            <h2 id="features-heading" className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-primary">
-              بنية تحتية طبية رقمية متكاملة
-            </h2>
-            <p className="mt-2 text-xs sm:text-base text-text-secondary">
-              تم بناء نبض لتلبية أعلى المتطلبات السريرية والأمنية، لربط رحلة المريض بالكامل في منصة واحدة موثوقة.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CLINICAL_FEATURES.map((feat, idx) => (
-              <Card
-                key={idx}
-                glass
-                hover
-                className="p-6 rounded-2xl flex flex-col justify-between border-border/70 transition-all duration-200"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
-                      {feat.icon}
-                    </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-surface-raised border border-border/60 text-primary">
-                      {feat.badge}
+            <div className="grid gap-5 lg:grid-cols-2">
+              {PORTALS.map((portal) => (
+                <article
+                  key={portal.title}
+                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[30px_28px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
+                >
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    <span className="inline-block rounded-full border border-[#D3E2C3] bg-band px-[11px] py-[5px] text-[12px] font-semibold text-primary">
+                      {portal.pill}
                     </span>
                   </div>
-
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    {feat.desc}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-border/40 flex items-center text-xs font-semibold text-text-secondary">
-                  <span className="text-success font-bold me-1.5">✓</span>
-                  <span>مفعل تلقائياً لكافة المشتركين</span>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* ── 8. How It Works (Interactive Tabbed Section) ── */}
-        <section id="how-it-works" aria-labelledby="how-heading" className="mb-16 sm:mb-24">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary px-3 py-1 rounded-full bg-primary/10 mb-2">
-              <span>خطوات بسيطة وسريعة</span>
-            </div>
-            <h2 id="how-heading" className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-primary">
-              كيف تعمل منصة نبض؟
-            </h2>
-            <p className="mt-2 text-xs sm:text-base text-text-secondary">
-              تجربة مستخدم سهلة ومصممة لتوفير الوقت والجهد للمرضى ومقدمي الرعاية الصحية.
-            </p>
-
-            {/* Segmented Controls */}
-            <div className="inline-flex items-center p-1 rounded-2xl bg-surface-raised border border-border/60 mt-6">
-              <button
-                type="button"
-                onClick={() => setHowItWorksTab("patient")}
-                className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  howItWorksTab === "patient"
-                    ? "bg-primary text-surface shadow-sm"
-                    : "text-text-secondary hover:text-text-primary"
-                }`}
-              >
-                رحلة المريض (حجز واستشارة)
-              </button>
-              <button
-                type="button"
-                onClick={() => setHowItWorksTab("provider")}
-                className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  howItWorksTab === "provider"
-                    ? "bg-primary text-surface shadow-sm"
-                    : "text-text-secondary hover:text-text-primary"
-                }`}
-              >
-                رحلة الطبيب والمنشأة الطبية
-              </button>
-            </div>
-          </div>
-
-          {/* Steps Display */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {howItWorksTab === "patient" ? (
-              <>
-                <Card glass className="p-6 rounded-2xl relative border-primary/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary font-display font-extrabold text-lg mb-4">
-                    1
+                  <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{portal.title}</h3>
+                  <p className="text-[15px] leading-[1.85] text-text-muted">{portal.desc}</p>
+                  <div className="mt-5 flex flex-wrap gap-x-[18px] gap-y-3 border-t border-[#EDE6D5] pt-[18px]">
+                    {portal.links.map((link) => (
+                      <ArrowLink key={link.label} href={link.href}>
+                        {link.label}
+                      </ArrowLink>
+                    ))}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">ابحث واختر العيادة</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    تصفح التخصصات الطبية، قارن بين مواعيد الأطباء، واطلع على أسعار الكشف وتفاصيل العيادة بكل شفافية.
-                  </p>
-                </Card>
-
-                <Card glass className="p-6 rounded-2xl relative border-primary/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary font-display font-extrabold text-lg mb-4">
-                    2
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">احجز موعدك فورياً</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    حدد اليوم والوقت المناسب بضغطة زر، وتلقَّ رسالة تأكيد الحجز وإشعاراً تذكيرياً بموعد الكشف وترتيبك في الطابور.
-                  </p>
-                </Card>
-
-                <Card glass className="p-6 rounded-2xl relative border-primary/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary font-display font-extrabold text-lg mb-4">
-                    3
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">احضر الكشف واستلم روشتتك</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    احضر استشارتك بدون طوابير، واحصل على روشتتك الطبية الرقمية المعتمدة محفوظة في ملفك الصحي مدى الحياة.
-                  </p>
-                </Card>
-              </>
-            ) : (
-              <>
-                <Card glass className="p-6 rounded-2xl relative border-accent/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent font-display font-extrabold text-lg mb-4">
-                    1
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">سجّل واعتمد منشأتك</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    أنشئ حساب طبيب أو مستشفى، وأدخل بيانات الترخيص والتخصص لتفعيل حسابك في المنظومة الطبية المعتمدة.
-                  </p>
-                </Card>
-
-                <Card glass className="p-6 rounded-2xl relative border-accent/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent font-display font-extrabold text-lg mb-4">
-                    2
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">اضبط مواعيدك وخدماتك</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    حدد أوقات العمل الأسبوعية، رسوم الاستشارات، وسعة الكشوفات اليومية مع نظام حجز ذكي يمنع التضارب.
-                  </p>
-                </Card>
-
-                <Card glass className="p-6 rounded-2xl relative border-accent/20 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent font-display font-extrabold text-lg mb-4">
-                    3
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-text-primary mb-2">أدر الكشوفات والسجلات</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                    استقبل المرضى، أصدر الروشتات الإلكترونية برمز QR، وتابع تقارير أداء العيادة وحالات الطوارئ المحولة بيسر.
-                  </p>
-                </Card>
-              </>
-            )}
-          </div>
-        </section>
-
-        {/* ── 9. Emergency Direct Action Banner ── */}
-        <section aria-label="شريط استغاثة الطوارئ السريع" className="mb-16 sm:mb-24">
-          <div
-            className="relative overflow-hidden rounded-3xl p-6 sm:p-10 border border-danger/40 shadow-xl text-center md:text-start"
-            style={{
-              background: "linear-gradient(135deg, rgba(var(--color-danger-rgb), 0.15) 0%, rgba(var(--color-surface-rgb, 15,23,42), 0.85) 100%)",
-            }}
-          >
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-danger/20 border border-danger/30 px-3 py-1 text-xs font-extrabold text-danger mb-3">
-                  <span className="h-2 w-2 rounded-full bg-danger animate-ping" />
-                  <span>خط الطوارئ والحالات الحرجة المباشر</span>
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-text-primary">
-                  هل تواجه حالة طبية طارئة تتطلب تدخلاً عاجلاً؟
-                </h2>
-                <p className="mt-2 text-xs sm:text-sm text-text-secondary leading-relaxed">
-                  شبكة نبض للطوارئ متصلة فورياً مع غرف العمليات المركزية وأطقم الإسعاف بالمستشفيات الشريكة لتجهيز الفرز الطبي قبل وصول الحالة.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <Link href="/emergency-report">
-                  <Button variant="danger" size="lg" className="font-extrabold px-6 py-3 shadow-md">
-                    تقديم بلاغ طوارئ الآن
-                  </Button>
-                </Link>
-                <Link href="/emergency-track">
-                  <Button variant="secondary" size="lg" className="font-bold px-5 py-3">
-                    تتبع بلاغ سابق بكود التتبع
-                  </Button>
-                </Link>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── 10. Medical Safety & Quality Badges ── */}
-        <section aria-label="معايير الأمان والجودة الصحية" className="mb-16 sm:mb-24">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-surface-raised/60 border border-border/50">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-text-primary">سرية السجلات الطبية</h3>
-                <p className="text-xs text-text-secondary mt-0.5">تشفير كامل وحماية لبيانات المريض</p>
-              </div>
-            </div>
+        {/* ── Infrastructure ── */}
+        <section id="infrastructure" className="py-[92px]">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <SectionHead
+              id="infrastructure-heading"
+              eyebrow="تقنيات الرعاية الصحية"
+              title="بنية تحتية طبية رقمية متكاملة"
+              desc="تم بناء نبض لتلبية المتطلبات السريرية والأمنية، لربط رحلة المريض بالكامل في منصة واحدة موثوقة."
+            />
 
-            <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-surface-raised/60 border border-border/50">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-text-primary">كوادر طبية معتمدة</h3>
-                <p className="text-xs text-text-secondary mt-0.5">أطباء واستشاريون مرخصون رسمياً</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-surface-raised/60 border border-border/50">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-danger/10 text-danger">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-text-primary">استجابة سريعة 24/7</h3>
-                <p className="text-xs text-text-secondary mt-0.5">نظام استغاثة وطوارئ دائم الجاهزية</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-surface-raised/60 border border-border/50">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <line x1="3" y1="9" x2="21" y2="9" />
-                  <line x1="9" y1="21" x2="9" y2="9" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-text-primary">روشتات معتمدة بـ QR</h3>
-                <p className="text-xs text-text-secondary mt-0.5">سهولة الصرف والتحقق الرقمي</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 11. Interactive Medical FAQ Section ── */}
-        <section id="faq" aria-labelledby="faq-heading" className="mb-16 sm:mb-24">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary px-3 py-1 rounded-full bg-primary/10 mb-2">
-              <span>إجابات وتوضيحات</span>
-            </div>
-            <h2 id="faq-heading" className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-primary">
-              الأسئلة الشائعة حول منصة نبض
-            </h2>
-            <p className="mt-2 text-xs sm:text-base text-text-secondary">
-              كل ما تحتاج معرفته حول حجز المواعيد، سرية السجلات، وخدمات الطوارئ.
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto flex flex-col gap-3">
-            {FAQS.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-border/70 bg-surface/80 overflow-hidden transition-all duration-200"
+            <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+              {INFRASTRUCTURE.map((item) => (
+                <article
+                  key={item.num}
+                  className="rounded-[20px] border border-[#E4DCC9] bg-surface p-[26px_24px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFE0BE]"
                 >
+                  <div className="mb-3.5 flex items-center justify-between">
+                    <span className="font-display text-[13px] font-bold text-accent">{item.num}</span>
+                    <span className="text-[12.5px] font-semibold text-accent">{item.tag}</span>
+                  </div>
+                  <h3 className="mb-2 text-[20px] font-bold leading-[1.6] text-text-primary">{item.title}</h3>
+                  <p className="text-[15px] leading-[1.85] text-text-muted">{item.desc}</p>
+                  <div className="mt-4 flex items-center gap-[7px] border-t border-[#EDE6D5] pt-3.5 text-[13px] font-medium text-primary">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12.5 9.5 18 20 6.5" />
+                    </svg>
+                    <span>مفعل تلقائياً لكافة المشتركين</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── How it works ── */}
+        <section id="how" className="bg-band py-[92px]">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <SectionHead
+              id="how-heading"
+              eyebrow="خطوات بسيطة وسريعة"
+              title="كيف تعمل منصة نبض؟"
+              desc="تجربة مستخدم مصممة لتوفير الوقت والجهد للمرضى ومقدمي الرعاية الصحية."
+            />
+
+            <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
+              <div>
+                <div className="mb-[34px] inline-flex gap-1.5 rounded-full border border-[#D6E3C8] bg-bg p-[5px]">
                   <button
                     type="button"
-                    onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 text-start font-bold text-sm sm:text-base text-text-primary hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+                    onClick={() => setTab("patient")}
+                    className={`rounded-full px-4 py-[9px] text-[13.5px] font-semibold transition-colors ${
+                      tab === "patient" ? "bg-primary text-surface" : "text-text-muted"
+                    }`}
                   >
-                    <span>{faq.q}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`ms-3 shrink-0 flex h-7 w-7 items-center justify-center rounded-lg bg-surface-raised border border-border/60 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-primary" : "text-text-secondary"
+                    رحلة المريض (حجز واستشارة)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTab("provider")}
+                    className={`rounded-full px-4 py-[9px] text-[13.5px] font-semibold transition-colors ${
+                      tab === "provider" ? "bg-primary text-surface" : "text-text-muted"
+                    }`}
+                  >
+                    رحلة الطبيب والمنشأة الطبية
+                  </button>
+                </div>
+
+                <div>
+                  {steps.map((step, i) => (
+                    <div
+                      key={step.title}
+                      className={`flex gap-[18px] py-[22px] ${
+                        i === 0 ? "pt-0" : "border-t border-[#CFDEC0]"
                       }`}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-text-secondary leading-relaxed border-t border-border/40 pt-3 animate-fade-in">
-                      {faq.a}
+                      <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-primary font-display text-[16px] font-bold text-band">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h3 className="mb-1.5 text-[19px] font-bold leading-[1.6] text-text-primary">
+                          {step.title}
+                        </h3>
+                        <p className="max-w-[460px] text-[15px] leading-[1.85] text-[#47594E]">
+                          {step.desc}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
-              );
-            })}
+              </div>
+
+              <div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={STEPS_IMAGE}
+                  alt="غرفة كشف داخل عيادة"
+                  className="h-[320px] w-full rounded-[22px] border border-[#CFDEC0] object-cover sm:h-[430px]"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
-      </main>
-
-      {/* ── 12. Medical Footer ── */}
-      <footer
-        className="border-t pt-12 pb-8 px-4 sm:px-6 md:px-12 transition-colors mt-auto"
-        style={{
-          background: "var(--color-surface)",
-          borderColor: "var(--color-header-border)",
-        }}
-      >
-        <div className="mx-auto max-w-[1400px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-            {/* Col 1: Brand & Clinical Mission */}
-            <div className="lg:col-span-2">
-              <Logo size="md" />
-              <p className="mt-4 text-xs sm:text-sm text-text-secondary leading-relaxed max-w-sm">
-                نبض (Nabd) — منظومة سحابية متطورة للرعاية الصحية، تجمع المرضى، الأطباء، والمستشفيات لإدارة المواعيد والسجلات الطبية وشبكات الطوارئ بكفاءة وأمان عالمي.
+        {/* ── Emergency ── */}
+        <section id="emergency" className="bg-deep py-[88px]">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.25fr_.75fr] lg:gap-14 lg:px-8">
+            <div>
+              <Eyebrow onDark>خط الطوارئ والحالات الحرجة المباشر</Eyebrow>
+              <h2 className="max-w-[620px] text-[clamp(28px,2.7vw,38px)] font-bold leading-[1.42] text-[#F6F2E6]">
+                هل تواجه حالة طبية طارئة تتطلب تدخلاً عاجلاً؟
+              </h2>
+              <p className="mt-4 max-w-[560px] text-[16.5px] leading-[1.95] text-[#CDD9C8]">
+                شبكة نبض للطوارئ متصلة فورياً مع غرف العمليات المركزية وأطقم الإسعاف
+                بالمستشفيات الشريكة لتجهيز الفرز الطبي قبل وصول الحالة.
               </p>
-              
-              <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-text-primary">
-                <span className="flex h-2 w-2 rounded-full bg-success animate-pulse" />
-                <span>جميع الأنظمة الطبية تعمل بكفاءة تامة (Operational)</span>
+              <div className="mt-[30px] flex flex-wrap gap-3">
+                <Link
+                  href="/emergency-report"
+                  className="inline-flex items-center justify-center rounded-full bg-bg px-6 py-[15px] text-[15.5px] font-semibold text-deep transition-colors hover:bg-surface"
+                >
+                  تقديم بلاغ طوارئ الآن
+                </Link>
+                <Link
+                  href="/emergency-track"
+                  className="inline-flex items-center justify-center rounded-full border border-band/45 px-6 py-[15px] text-[15.5px] font-semibold text-band transition-colors hover:border-band hover:bg-band/[0.08]"
+                >
+                  تتبع بلاغ سابق بكود التتبع
+                </Link>
               </div>
             </div>
 
-            {/* Col 2: Patient Services */}
+            <div className="grid gap-3.5 rounded-[20px] border border-band/[0.22] p-6">
+              {[
+                "تحويل فوري لأقرب مستشفى",
+                "كود تتبع لحظي لكل بلاغ",
+                "إشعار مسبق لغرفة الطوارئ",
+                "خط الإسعاف الموحد: 123",
+              ].map((row) => (
+                <div key={row} className="flex items-center gap-3 text-[14.5px] text-band">
+                  <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#CFE0BE]" />
+                  <span>{row}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Trust points ── */}
+        <section className="py-[92px]" aria-label="معايير الأمان والجودة الصحية">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {TRUST_POINTS.map((point, i) => (
+              <div
+                key={point.title}
+                className={`px-6 py-1 text-center ${
+                  i > 0 ? "lg:border-s lg:border-[#E4DCC9]" : ""
+                } ${i % 2 === 1 ? "border-s border-[#E4DCC9] lg:border-s" : ""}`}
+              >
+                <span className="mx-auto mb-3.5 grid h-[42px] w-[42px] place-items-center rounded-xl bg-[#F4EEDF] text-primary">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    {point.icon}
+                  </svg>
+                </span>
+                <h3 className="mb-1 text-[17px] font-bold leading-[1.6] text-text-primary">{point.title}</h3>
+                <p className="text-[14px] leading-[1.8] text-text-muted">{point.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section id="faq" className="bg-[#F4EEDF] py-[92px]">
+          <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-4 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-16 lg:px-8">
+            <div className="max-w-[380px]">
+              <Eyebrow>إجابات وتوضيحات</Eyebrow>
+              <h2
+                id="faq-heading"
+                className="text-[clamp(28px,2.7vw,38px)] font-bold leading-[1.42] text-text-primary"
+              >
+                الأسئلة الشائعة حول منصة نبض
+              </h2>
+              <p className="mt-3.5 text-[17px] leading-[1.9] text-text-muted">
+                كل ما تحتاج معرفته حول حجز المواعيد، سرية السجلات، وخدمات الطوارئ.
+              </p>
+            </div>
+
+            <div className="grid gap-3">
+              {FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="overflow-hidden rounded-[14px] border border-[#E4DCC9] bg-surface"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-[22px] py-5 text-start font-display text-[17px] font-semibold text-text-primary"
+                    >
+                      <span>{faq.q}</span>
+                      <span
+                        aria-hidden="true"
+                        className="relative h-[22px] w-[22px] shrink-0 text-primary"
+                      >
+                        <span className="absolute left-1/2 top-1/2 h-0.5 w-[13px] -translate-x-1/2 -translate-y-1/2 rounded-sm bg-current" />
+                        <span
+                          className={`absolute left-1/2 top-1/2 h-[13px] w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-current transition-transform duration-200 ${
+                            isOpen ? "scale-y-0" : ""
+                          }`}
+                        />
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="max-w-[640px] px-[22px] pb-[22px] text-[15px] leading-[1.9] text-text-muted">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* ── Footer ── */}
+      <footer className="border-t border-[#E4DCC9] bg-[#F4EEDF] pt-[72px]">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <div>
-              <h3 className="font-display font-bold text-sm text-text-primary mb-3">خدمات المرضى</h3>
-              <ul className="flex flex-col gap-2 text-xs text-text-secondary">
-                <li>
-                  <Link href="/clinics" className="hover:text-primary transition-colors">
-                    تصفح العيادات المتاحة
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/clinics" className="hover:text-primary transition-colors">
-                    حجز موعد كشف فوري
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/login" className="hover:text-primary transition-colors">
-                    بوابة دخول المريض
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/register?type=patient" className="hover:text-primary transition-colors">
-                    إنشاء حساب مريض جديد
-                  </Link>
-                </li>
+              <Link href="/" aria-label="نبض — الصفحة الرئيسية">
+                <Brand />
+              </Link>
+              <p className="mt-4 max-w-[340px] text-[14.5px] leading-[1.9] text-text-muted">
+                نبض (Nabd) — منظومة سحابية للرعاية الصحية، تجمع المرضى والأطباء والمستشفيات
+                لإدارة المواعيد والسجلات الطبية وشبكات الطوارئ بكفاءة وأمان.
+              </p>
+              <span className="mt-[18px] inline-flex items-center gap-2 rounded-full border border-[#D3E2C3] bg-band px-3 py-1.5 text-[13px] text-primary">
+                <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-primary" />
+                جميع الأنظمة الطبية تعمل بكفاءة
+              </span>
+            </div>
+
+            <div>
+              <h4 className="mb-3.5 font-display text-[15px] font-bold text-text-primary">خدمات المرضى</h4>
+              <ul className="grid gap-[9px] text-[14px] text-text-muted">
+                <li><Link href="/clinics" className="hover:text-primary">تصفح العيادات المتاحة</Link></li>
+                <li><Link href="/clinics" className="hover:text-primary">حجز موعد كشف فوري</Link></li>
+                <li><Link href="/login" className="hover:text-primary">بوابة دخول المريض</Link></li>
+                <li><Link href="/register?type=patient" className="hover:text-primary">إنشاء حساب مريض جديد</Link></li>
               </ul>
             </div>
 
-            {/* Col 3: Providers & Hospitals */}
             <div>
-              <h3 className="font-display font-bold text-sm text-text-primary mb-3">للأطباء والمنشآت</h3>
-              <ul className="flex flex-col gap-2 text-xs text-text-secondary">
-                <li>
-                  <Link href="/login" className="hover:text-primary transition-colors">
-                    بوابة الأطباء والعيادات
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/register?type=doctor" className="hover:text-primary transition-colors">
-                    انضمام طبيب للمنظومة
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/login" className="hover:text-primary transition-colors">
-                    بوابة المستشفيات المركزية
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/register?type=hospital" className="hover:text-primary transition-colors">
-                    تسجيل مستشفى جديد
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/admin-login" className="hover:text-primary transition-colors">
-                    بوابة الإدارة العامة
-                  </Link>
-                </li>
+              <h4 className="mb-3.5 font-display text-[15px] font-bold text-text-primary">للأطباء والمنشآت</h4>
+              <ul className="grid gap-[9px] text-[14px] text-text-muted">
+                <li><Link href="/login" className="hover:text-primary">بوابة الأطباء والعيادات</Link></li>
+                <li><Link href="/register?type=doctor" className="hover:text-primary">انضمام طبيب للمنظومة</Link></li>
+                <li><Link href="/login" className="hover:text-primary">بوابة المستشفيات المركزية</Link></li>
+                <li><Link href="/register?type=hospital" className="hover:text-primary">تسجيل مستشفى جديد</Link></li>
+                <li><Link href="/admin-login" className="hover:text-primary">بوابة الإدارة العامة</Link></li>
               </ul>
             </div>
 
-            {/* Col 4: Emergency & Support */}
             <div>
-              <h3 className="font-display font-bold text-sm text-text-primary mb-3">الطوارئ والدعم</h3>
-              <ul className="flex flex-col gap-2 text-xs text-text-secondary">
-                <li>
-                  <Link href="/emergency-report" className="text-danger font-bold hover:underline">
-                    🚨 إرسال تقرير طوارئ
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/emergency-track" className="hover:text-primary transition-colors">
-                    متابعة بلاغ طوارئ سابق
-                  </Link>
-                </li>
-                <li>
-                  <span className="text-text-primary font-semibold">خط الإسعاف الموحد: 123</span>
-                </li>
-                <li>
-                  <span className="text-text-secondary">الدعم الفني الطبي: support@nabd.care</span>
-                </li>
+              <h4 className="mb-3.5 font-display text-[15px] font-bold text-text-primary">الطوارئ والدعم</h4>
+              <ul className="grid gap-[9px] text-[14px] text-text-muted">
+                <li><Link href="/emergency-report" className="hover:text-primary">إرسال تقرير طوارئ</Link></li>
+                <li><Link href="/emergency-track" className="hover:text-primary">متابعة بلاغ طوارئ سابق</Link></li>
+                <li><a href="tel:123" className="hover:text-primary">خط الإسعاف الموحد: 123</a></li>
+                <li><a href="mailto:support@nabd.care" className="hover:text-primary">الدعم الفني الطبي: support@nabd.care</a></li>
               </ul>
             </div>
           </div>
 
+          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#E4DCC9] py-5 text-[13px] text-text-muted sm:flex-row">
+            <span>© 2026 نبض. جميع الحقوق محفوظة</span>
+            <span>سياسة الخصوصية · شروط الاستخدام</span>
+          </div>
         </div>
       </footer>
     </div>

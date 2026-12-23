@@ -166,7 +166,7 @@ export default function HospitalEmergencyPage() {
                       onClick={() => handleAccept(ec._id)}
                       className="text-xs font-bold shadow-glow-cyan"
                     >
-                      {isActioning ? "..." : "قبول واستلام الحالة ✓"}
+                      {isActioning ? "..." : "قبول واستلام الحالة"}
                     </Button>
                   )}
                   {acceptedByMe && (

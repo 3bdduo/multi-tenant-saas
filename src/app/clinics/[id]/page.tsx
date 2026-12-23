@@ -349,7 +349,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
             <div className="mt-6 pt-5 border-t border-border/50">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-primary text-base">🕒</span>
+                  <span className="text-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg></span>
                   <h3 className="font-bold text-text-primary text-sm sm:text-base">
                     مواعيد وساعات فتح وغلق العيادة
                   </h3>
@@ -686,7 +686,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
                 {isDateFull ? "تأكيد الانضمام لقائمة الانتظار" : "تأكيد بيانات الحجز"}
               </h3>
               <button onClick={() => setShowConfirmModal(false)} className="text-text-secondary hover:text-text-primary text-xl leading-none">
-                ✕
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
 
@@ -735,7 +735,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
               <div className="space-y-3 mb-4">
                 {/* Account data badge */}
                 <div className="flex items-center gap-1.5 rounded-lg bg-success/10 border border-success/20 px-3 py-1.5">
-                  <span className="text-success text-xs">🔒</span>
+                  <span className="text-success"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg></span>
                   <span className="text-xs font-bold text-success">البيانات مُحمَّلة من حسابك تلقائياً</span>
                 </div>
 
@@ -766,7 +766,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
                           ? `${patientProfile.firstName} ${patientProfile.lastName}`
                           : <span className="text-text-secondary font-normal">لم تُحمَّل البيانات</span>}
                       </span>
-                      <span className="text-success text-xs opacity-60">🔒</span>
+                      <span className="text-success opacity-60"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg></span>
                     </div>
                   </div>
                 )}
@@ -782,7 +782,7 @@ export default function ClinicDetailsPage({ params }: { params: { id: string } }
                         ? patientProfile.familyMembers?.find(m => m.name === selectedFamilyMember)?.phoneNumber || patientProfile?.phoneNumber
                         : patientProfile?.phoneNumber || <span className="text-text-secondary font-normal">لم تُحمَّل البيانات</span>}
                     </span>
-                    <span className="text-success text-xs opacity-60">🔒</span>
+                    <span className="text-success opacity-60"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg></span>
                   </div>
                 </div>
 

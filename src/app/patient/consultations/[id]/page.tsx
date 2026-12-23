@@ -36,7 +36,7 @@ function Bubble({ message }: { message: ConsultationMessage }) {
           }`}
         >
           {senderLabel(message)}
-          {isAI && " 🤖"}
+          {isAI && " (AI)"}
         </p>
         {message.image && (
           <a href={message.image.secure_url} target="_blank" rel="noopener noreferrer">

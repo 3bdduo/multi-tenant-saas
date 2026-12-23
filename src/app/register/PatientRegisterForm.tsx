@@ -7,7 +7,6 @@ import { registerPatient } from "@/lib/api/auth";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 import { ApiError } from "@/lib/http";
 import { validateFourWordsName } from "@/lib/validators";
@@ -58,7 +57,6 @@ function PatientRegisterFormInner() {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
       <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20">
-        <ThemeToggle />
       </div>
 
       <Card glass vibrant className="w-full max-w-xl animate-scale-in-slow p-5 sm:p-8 border-primary/20 shadow-md">

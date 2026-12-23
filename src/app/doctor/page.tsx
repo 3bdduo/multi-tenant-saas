@@ -178,7 +178,7 @@ export default function DoctorDashboardPage() {
           <Card hover className="p-5 flex items-center gap-4 cursor-pointer border-primary/20">
             <div>
               <p className="font-display font-bold text-text-primary text-base">
-                الاستشارات الطبية العامة 🩺
+                الاستشارات الطبية العامة
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
                 استشارات المرضى اللي محتاجة رد طبيب، بعد رد الذكاء الاصطناعي

@@ -6,7 +6,6 @@ import { trackEmergencyCase, cancelEmergencyCase } from "@/lib/api/emergency";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ApiError } from "@/lib/http";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 import { QuickNav } from "@/components/layout/QuickNav";
 import type { TrackEmergencyCaseResponse } from "@/types/api";
@@ -75,7 +74,6 @@ export default function EmergencyTrackPage() {
           <Logo size="sm" />
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <div className="scale-90 sm:scale-100 origin-left">
-              <ThemeToggle />
             </div>
             <Link href="/emergency-report">
               <Button variant="danger" size="sm" className="text-xs px-2.5 sm:px-4 py-1.5 sm:py-2">
@@ -113,7 +111,7 @@ export default function EmergencyTrackPage() {
               value={trackCode}
               onChange={(e) => setTrackCode(e.target.value.toUpperCase())}
               placeholder="مثال: EMR-AB12CD"
-              className="flex-1 rounded-xl border border-border bg-surface px-4 py-3 font-mono text-base tracking-widest text-text-primary placeholder:text-text-secondary uppercase focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="flex-1 rounded-xl border border-border bg-surface px-4 py-3 font-mono text-base text-text-primary placeholder:text-text-secondary uppercase focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             <Button type="submit" loading={loading} className="px-6 font-bold">
               بحث
@@ -134,7 +132,7 @@ export default function EmergencyTrackPage() {
                 <div>
                   <p className="text-xs text-text-secondary font-semibold mb-0.5">حالة البلاغ</p>
                   <p className={`text-base font-extrabold ${st.color}`}>{st.label}</p>
-                  <p className="text-xs text-text-secondary mt-1 font-mono tracking-widest">كود: {lastSearched}</p>
+                  <p className="text-xs text-text-secondary mt-1 font-monost">كود: {lastSearched}</p>
                 </div>
               </div>
 
@@ -151,7 +149,7 @@ export default function EmergencyTrackPage() {
                     {result.acceptedHospital.governorate} — {result.acceptedHospital.city} — {result.acceptedHospital.address}
                   </p>
                   <a href={`tel:${result.acceptedHospital.phoneNumber}`} className="text-sm font-bold text-primary block mt-1">
-                    📞 {result.acceptedHospital.phoneNumber}
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="inline-block align-middle me-1"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" /></svg> {result.acceptedHospital.phoneNumber}
                   </a>
                 </div>
               )}

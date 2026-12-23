@@ -1,5 +1,4 @@
 import { QuickNav } from "@/components/layout/QuickNav";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 
 export default function ClinicsLayout({
@@ -20,7 +19,6 @@ export default function ClinicsLayout({
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Logo size="sm" />
           <div className="flex items-center gap-3">
-            <ThemeToggle />
           </div>
         </div>
       </header>

@@ -28,7 +28,7 @@ export default function ForbiddenPage() {
         <div className="mx-auto mb-4 flex justify-center">
           <NabdLogoIcon size="lg" />
         </div>
-        <p className="mb-1 text-sm font-bold tracking-widest text-danger">403</p>
+        <p className="mb-1 text-sm font-bold text-danger">403</p>
         <h1 className="mb-2 text-xl font-extrabold text-text-primary">
           مفيش صلاحية للوصول للصفحة دي
         </h1>

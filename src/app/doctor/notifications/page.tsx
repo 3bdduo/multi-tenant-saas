@@ -153,7 +153,7 @@ function DoctorNotificationsContent() {
         setPatientId(found._id);
         setDirectError(null);
         setNidMsg({
-          text: `✓ تم العثور على المريض: ${found.firstName} ${found.lastName} وتم اختياره بنجاح`,
+          text: `تم العثور على المريض: ${found.firstName} ${found.lastName} وتم اختياره بنجاح`,
           isError: false,
         });
         setNidInput("");
@@ -235,7 +235,7 @@ function DoctorNotificationsContent() {
 
       setDirectTitle("");
       setDirectMessage("");
-      setDirectSuccess("تم إرسال الإشعار للمريض بنجاح ووصل إلى حسابه فوراً ✓");
+      setDirectSuccess("تم إرسال الإشعار للمريض بنجاح ووصل إلى حسابه فوراً");
       setTimeout(() => setDirectSuccess(null), 5000);
     } catch (err) {
       console.error("[Direct Notification Error]", err);
@@ -284,7 +284,7 @@ function DoctorNotificationsContent() {
 
       setGeneralTitle("");
       setGeneralMessage("");
-      setGeneralSuccess("تم نشر التنبيه العام بنجاح لجميع المرضى المسجلين ✓");
+      setGeneralSuccess("تم نشر التنبيه العام بنجاح لجميع المرضى المسجلين");
       setTimeout(() => setGeneralSuccess(null), 5000);
     } catch (err) {
       console.error("[General Notification Error]", err);
@@ -397,7 +397,7 @@ function DoctorNotificationsContent() {
                 : "text-text-secondary hover:text-text-primary hover:bg-surface-raised"
             }`}
           >
-            <span>✉ إشعار خاص لمريض محدد</span>
+            <span>إشعار خاص لمريض محدد</span>
           </button>
           <button
             type="button"
@@ -408,7 +408,7 @@ function DoctorNotificationsContent() {
                 : "text-text-secondary hover:text-text-primary hover:bg-surface-raised"
             }`}
           >
-            <span>📢 تنبيه عام لجميع المرضى</span>
+            <span>تنبيه عام لجميع المرضى</span>
           </button>
         </div>
       </Card>
@@ -472,7 +472,7 @@ function DoctorNotificationsContent() {
                   {patients.length > 3 && (
                     <input
                       type="text"
-                      placeholder="🔍 تصفية القائمة بالاسم أو الهاتف أو الرقم القومي..."
+                      placeholder="تصفية القائمة بالاسم أو الهاتف أو الرقم القومي..."
                       value={patientSearch}
                       onChange={(e) => setPatientSearch(e.target.value)}
                       className="w-full rounded-xl border border-border/50 bg-surface-raised px-3.5 py-2 text-xs text-text-primary outline-none focus:border-primary"
@@ -483,7 +483,7 @@ function DoctorNotificationsContent() {
                   {selectedPatientObj && (
                     <div className="flex items-center justify-between gap-2 rounded-xl bg-primary/10 border border-primary/25 p-3 text-xs font-bold text-primary animate-fade-in">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span>✓ المستلم:</span>
+                        <span>المستلم:</span>
                         <span className="text-sm font-extrabold">{selectedPatientObj.firstName} {selectedPatientObj.lastName}</span>
                         {selectedPatientObj.phoneNumber && <span className="opacity-80 font-mono">({selectedPatientObj.phoneNumber})</span>}
                         {selectedPatientObj.nationalId && <span className="opacity-70 font-mono text-[11px]">[{selectedPatientObj.nationalId}]</span>}
@@ -651,7 +651,7 @@ function DoctorNotificationsContent() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             <span className="rounded-full bg-accent/15 border border-accent/30 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                              🩺 استشارة طبية جديدة
+                              استشارة طبية جديدة
                             </span>
                             <span className="text-[10px] text-text-secondary opacity-60">
                               {new Date(n.createdAt).toLocaleString("ar-EG")}
@@ -671,7 +671,7 @@ function DoctorNotificationsContent() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             <span className="rounded-full bg-accent/15 border border-accent/30 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                              🏥 طلب حجز عملية جديد
+                              طلب حجز عملية جديد
                             </span>
                             <span className="text-[10px] text-text-secondary opacity-60">
                               {new Date(n.createdAt).toLocaleString("ar-EG")}

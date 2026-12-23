@@ -1,57 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, Readex_Pro, Aref_Ruqaa_Ink } from "next/font/google";
+import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import { themeInitScript } from "@/lib/themeInitScript";
-import { ThemeProvider } from "@/hooks/useTheme";
 import { AuthProvider } from "@/hooks/useAuth";
 import { Preloader } from "@/components/Preloader";
-import { AmbientBackground } from "@/components/AmbientBackground";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalPreloader } from "@/components/GlobalPreloader";
 import { HeartbeatLoader } from "@/components/ui/HeartbeatLoader";
 import { AssistantFloatingButton } from "@/components/AssistantFloatingButton";
 
-
-const readexPro = Readex_Pro({
+const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-
-const alexandria = Alexandria({
-  subsets: ["arabic", "latin"],
-  weight: ["500", "600", "700", "800", "900"],
+  weight: ["700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-
-const arefRuqaaInk = Aref_Ruqaa_Ink({
+const plex = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
-  variable: "--font-brush",
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "نبض | Nabd — منصة إدارة العيادات الطبية",
-  description: "منصة نبض المتطورة لإدارة العيادات الطبية — مواعيد، مرضى، وسجلات طبية. Your Pulse, Our Care.",
+  description:
+    "منصة نبض لإدارة العيادات الطبية — مواعيد، مرضى، وسجلات طبية. Your Pulse, Our Care.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2F6F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#090C16" },
-  ],
+  themeColor: "#FAF5E9",
 };
-
-
-
-import { GlobalPreloader } from "@/components/GlobalPreloader";
 
 export default function RootLayout({
   children,
@@ -59,23 +40,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${readexPro.variable} ${alexandria.variable} ${arefRuqaaInk.variable}`}>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${plex.variable} ${cairo.variable}`}
+    >
       <head>
-        {/* Blocking script: applies the correct theme class before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Preload critical lightweight above-the-fold logo */}
-        <link rel="preload" as="image" href="/images/nabd-logo-sm.webp" type="image/webp" />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/nabd-logo-sm.webp"
+          type="image/webp"
+        />
       </head>
       <body className="font-body antialiased">
-        <ThemeProvider>
-          <AuthProvider>
-            <GlobalPreloader />
-            <AmbientBackground />
-            <HeartbeatLoader />
-            <AssistantFloatingButton />
-            <Preloader>{children}</Preloader>
-          </AuthProvider>
-        </ThemeProvider>
+        <AuthProvider>
+          <GlobalPreloader />
+          <HeartbeatLoader />
+          <AssistantFloatingButton />
+          <Preloader>{children}</Preloader>
+        </AuthProvider>
       </body>
     </html>
   );

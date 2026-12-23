@@ -55,6 +55,8 @@ module.exports = {
         warning: "var(--color-warning)",
         danger: "var(--color-danger)",
         mint: "var(--color-mint)",
+        band: "var(--color-band)",
+        deep: "var(--color-deep)",
         header: "var(--color-header-bg)",
       },
       borderRadius: {
@@ -64,9 +66,8 @@ module.exports = {
         btn: "10px",
       },
       fontFamily: {
-        display: ["var(--font-display)"],
-        body: ["var(--font-body)"],
-        brush: ["var(--font-brush)", "var(--font-display)", "sans-serif"],
+        display: ["var(--font-display)", "Segoe UI", "system-ui", "sans-serif"],
+        body: ["var(--font-body)", "Segoe UI", "system-ui", "sans-serif"],
       },
       boxShadow: {
         DEFAULT: "var(--shadow-sm)",

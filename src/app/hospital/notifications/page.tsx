@@ -45,7 +45,7 @@ export default function HospitalNotificationsPage() {
                 <div className="py-4 flex flex-col gap-1.5 p-3 rounded-xl hover:bg-surface-raised/60 transition-all">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="rounded-full bg-accent/15 border border-accent/30 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                      {n.surgeryBookingId ? "🏥 طلب حجز عملية جديد" : "إشعار"}
+                      {n.surgeryBookingId ? "طلب حجز عملية جديد" : "إشعار"}
                     </span>
                     <span className="text-[10px] text-text-secondary opacity-60 font-mono">
                       {new Date(n.createdAt).toLocaleString("ar-EG")}
@@ -144,7 +144,7 @@ export default function HospitalNotificationsPage() {
                 onClick={() => setSelectedNotif(null)}
                 className="h-8 w-8 rounded-full bg-surface-raised flex items-center justify-center text-text-secondary hover:bg-danger/20 hover:text-danger transition-colors shrink-0"
               >
-                ✕
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
 

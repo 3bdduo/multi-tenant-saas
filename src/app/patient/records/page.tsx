@@ -793,7 +793,7 @@ export default function PatientRecordsPage() {
               <Card key={r._id} className="p-5 md:p-6 border-primary/10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/50">
                   <div>
-                    <span className="text-[10px] font-bold text-primary bg-primary-soft px-2.5 py-1 rounded-full uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-primary bg-primary-soft px-2.5 py-1 rounded-full uppercaser">
                       تشخيص طبي معتمد
                     </span>
                     <p className="font-display font-extrabold text-text-primary text-lg mt-1.5">
@@ -894,7 +894,7 @@ export default function PatientRecordsPage() {
                 onClick={() => setEditingDoc(null)}
                 className="flex h-8 w-8 items-center justify-center rounded-xl bg-surface-raised text-text-secondary hover:text-text-primary"
               >
-                ✕
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
 

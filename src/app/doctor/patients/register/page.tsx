@@ -256,7 +256,7 @@ export default function RegisterPatientPage() {
         <Card glass vibrant className="border-success/30">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/20 text-success text-xl">
-              ✓
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
             </div>
             <div>
               <p className="font-bold text-text-primary">المريض موجود في النظام!</p>

@@ -61,7 +61,7 @@ export function FileViewerModal({ file, onClose }: FileViewerModalProps) {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <span className="font-display font-extrabold text-sm text-text-primary tracking-wide hidden sm:inline">
+              <span className="font-display font-extrabold text-sm text-text-primary hidden sm:inline">
                 ARC
               </span>
             </div>

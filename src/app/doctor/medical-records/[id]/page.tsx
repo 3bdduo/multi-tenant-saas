@@ -107,7 +107,7 @@ export default function MedicalRecordDetailPage() {
 
       {/* Diagnosis */}
       <Card>
-        <h2 className="font-display text-sm font-bold text-text-secondary uppercase tracking-wider mb-2">
+        <h2 className="font-display text-sm font-bold text-text-secondary uppercaser mb-2">
           التشخيص
         </h2>
         <p className="text-text-primary font-medium leading-relaxed">{record.diagnosis}</p>
@@ -116,7 +116,7 @@ export default function MedicalRecordDetailPage() {
       {/* Medications */}
       {record.medications.length > 0 && (
         <Card>
-          <h2 className="font-display text-sm font-bold text-text-secondary uppercase tracking-wider mb-4">
+          <h2 className="font-display text-sm font-bold text-text-secondary uppercaser mb-4">
             الأدوية الموصوفة ({record.medications.length})
           </h2>
           <div className="flex flex-col gap-3">
@@ -152,7 +152,7 @@ export default function MedicalRecordDetailPage() {
       {/* Notes */}
       {record.notes && (
         <Card>
-          <h2 className="font-display text-sm font-bold text-text-secondary uppercase tracking-wider mb-2">
+          <h2 className="font-display text-sm font-bold text-text-secondary uppercaser mb-2">
             ملاحظات
           </h2>
           <p className="text-text-secondary text-sm leading-relaxed">{record.notes}</p>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { Logo, NabdLogoIcon } from "@/components/ui/Logo";
 import { getMyProfile } from "@/lib/api/patient";
@@ -345,11 +344,9 @@ export function DashboardShell({
                 <SunMoonIcon />
                 <span>المظهر</span>
               </div>
-              <ThemeToggle />
             </div>
           ) : (
             <div className="flex justify-center w-full" title="تبديل الوضع الليلي / النهاري">
-              <ThemeToggle compact />
             </div>
           )}
 
@@ -408,7 +405,6 @@ export function DashboardShell({
             </div>
           </div>
           {/* Inline-end side (left in RTL): compact theme toggle */}
-          <ThemeToggle compact />
         </div>
 
         {/* Mobile Drawer Overlay */}
@@ -507,7 +503,6 @@ export function DashboardShell({
               <div className="pt-3 border-t border-border/50 flex flex-col gap-2">
                 <div className="flex items-center justify-between rounded-xl px-3 py-2 bg-surface-raised/60 border border-border/40 text-xs font-semibold text-text-secondary">
                   <span>المظهر</span>
-                  <ThemeToggle />
                 </div>
 
                 <Button

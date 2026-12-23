@@ -354,7 +354,7 @@ export default function BookingSettingsPage() {
         </div>
 
         <div>
-          <h3 className="text-xs font-extrabold text-text-secondary uppercase tracking-wider mb-3">
+          <h3 className="text-xs font-extrabold text-text-secondary uppercaser mb-3">
             الأيام المغلقة يدوياً حالياً ({blockedDates.length})
           </h3>
           {blockedDates.length === 0 ? (

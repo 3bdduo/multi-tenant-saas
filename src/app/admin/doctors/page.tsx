@@ -125,10 +125,10 @@ export default function AdminDoctorsPage() {
           <table className="w-full text-sm min-w-[650px]">
             <thead>
               <tr className="border-b border-border bg-surface-raised text-text-secondary">
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-right whitespace-nowrap">الاسم</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">البريد الإلكتروني</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">الاشتراك</th>
-                <th className="px-6 py-4 font-bold text-xs uppercase tracking-wider text-center whitespace-nowrap">إجراءات</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-right whitespace-nowrap">الاسم</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">البريد الإلكتروني</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">الاشتراك</th>
+                <th className="px-6 py-4 font-bold text-xs uppercaser text-center whitespace-nowrap">إجراءات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -201,7 +201,7 @@ export default function AdminDoctorsPage() {
                 className="text-text-secondary hover:text-danger h-9 w-9 rounded-full flex items-center justify-center hover:bg-danger/10 transition-colors"
                 title="إغلاق"
               >
-                ✕
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
 

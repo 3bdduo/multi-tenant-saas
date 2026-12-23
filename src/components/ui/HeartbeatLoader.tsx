@@ -137,7 +137,7 @@ function LoaderInner() {
             {/* Loading text */}
             <div className="mt-3 flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-primary animate-ping" />
-              <p className="font-display text-sm font-extrabold text-text-primary tracking-wide">
+              <p className="font-display text-sm font-extrabold text-text-primary">
                 جاري التحميل...
               </p>
             </div>

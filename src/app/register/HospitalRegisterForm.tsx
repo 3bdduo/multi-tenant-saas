@@ -14,7 +14,6 @@ import {
   validateEmail,
   validatePassword,
 } from "@/lib/validators";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 
 const GOVERNORATES = [
@@ -122,7 +121,6 @@ export function HospitalRegisterForm() {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
       <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-20">
-        <ThemeToggle />
       </div>
       <Card glass vibrant className="w-full max-w-xl animate-scale-in-slow p-5 sm:p-8 border-primary/25 shadow-md">
         <div className="flex flex-col items-center text-center">

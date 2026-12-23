@@ -483,7 +483,7 @@ export default function DoctorAppointmentsPage() {
                                 className="bg-success hover:bg-success/90 font-bold text-xs"
                                 onClick={() => handleStatusUpdate(appt._id, "confirmed")}
                               >
-                                قبول وتأكيد الحجز (إعطاء رقم دور) ✓
+                                قبول وتأكيد الحجز (إعطاء رقم دور)
                               </Button>
                             )}
                             {appt.status === "pending" && (
@@ -501,7 +501,7 @@ export default function DoctorAppointmentsPage() {
                                 variant="vibrant"
                                 onClick={() => handleStatusUpdate(appt._id, "completed")}
                               >
-                                تم الكشف ✓
+                                تم الكشف
                               </Button>
                             )}
                             {appt.status !== "cancelled" && appt.status !== "completed" && (
@@ -537,7 +537,7 @@ export default function DoctorAppointmentsPage() {
                 onClick={() => setShowNewModal(false)}
                 className="text-text-secondary hover:text-text-primary text-xl"
               >
-                ✕
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
 

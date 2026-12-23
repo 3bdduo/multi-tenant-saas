@@ -37,7 +37,7 @@ function Bubble({ message, isMine }: { message: ConsultationMessage; isMine: boo
           }`}
         >
           {senderLabel(message)}
-          {isAI && " 🤖"}
+          {isAI && " (AI)"}
           {isPatient && " (صاحب الاستشارة)"}
         </p>
         {message.image && (

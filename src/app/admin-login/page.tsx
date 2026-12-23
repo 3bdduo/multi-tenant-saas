@@ -9,7 +9,6 @@ import { Field } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { ApiError } from "@/lib/http";
 import { validatePassword } from "@/lib/validators";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 import { QuickNav } from "@/components/layout/QuickNav";
 
@@ -68,7 +67,6 @@ export default function AdminLoginPage() {
         <QuickNav className="mb-0" />
       </div>
       <div className="absolute top-6 z-20" style={{ insetInlineEnd: "1.5rem" }}>
-        <ThemeToggle />
       </div>
       <Card glass vibrant className="w-full max-w-md animate-scale-in-slow p-8 border-accent/30 shadow-2xl shadow-accent/10">
         <div className="flex flex-col items-center text-center">

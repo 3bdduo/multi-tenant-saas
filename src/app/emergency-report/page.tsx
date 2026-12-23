@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { ApiError } from "@/lib/http";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
 import { QuickNav } from "@/components/layout/QuickNav";
 
@@ -107,7 +106,6 @@ export default function EmergencyReportPage() {
           <Logo size="sm" />
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <div className="scale-90 sm:scale-100 origin-left">
-              <ThemeToggle />
             </div>
             <Link href="/emergency-track">
               <Button variant="secondary" size="sm" className="text-xs px-2.5 sm:px-4 py-1.5 sm:py-2">
@@ -258,11 +256,11 @@ export default function EmergencyReportPage() {
 
               {/* Case Code */}
               <div className="rounded-2xl border border-border bg-surface-raised/60 p-5">
-                <p className="text-xs font-bold text-text-secondary mb-3 uppercase tracking-widest text-center">
+                <p className="text-xs font-bold text-text-secondary mb-3 uppercasest text-center">
                   كود التتبع الخاص بك
                 </p>
                 <div className="flex items-center gap-3">
-                  <code className="flex-1 font-mono text-2xl font-extrabold tracking-[0.3em] text-text-primary bg-border/10 rounded-xl px-4 py-3 text-center border border-border/50 select-all">
+                  <code className="flex-1 font-mono text-2xl font-extrabold text-text-primary bg-border/10 rounded-xl px-4 py-3 text-center border border-border/50 select-all">
                     {caseCode}
                   </code>
                   <button

@@ -140,7 +140,7 @@ export default function HospitalDashboard() {
       {/* Success Toast */}
       {successToast && (
         <div className="rounded-2xl bg-success/10 border border-success/30 px-5 py-3 text-sm font-bold text-success animate-fade-in flex items-center gap-2">
-          <span>✓ {successToast}</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg> {successToast}</span>
         </div>
       )}
 
@@ -291,7 +291,7 @@ export default function HospitalDashboard() {
                               onClick={() => handleAccept(ec._id)}
                               className="text-xs font-bold shadow-xs hover:shadow-sm"
                             >
-                              {isActioning ? "جارٍ القبول..." : "قبول واستلام الحالة ✓"}
+                              {isActioning ? "جارٍ القبول..." : "قبول واستلام الحالة"}
                             </Button>
                           )}
 

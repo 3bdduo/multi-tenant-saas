@@ -59,14 +59,14 @@ export function ArcLogo({ className = "", size = "md", showText = true }: ArcLog
       {showText && (
         <div className="flex flex-col text-right">
           <div className="flex items-center gap-1.5">
-            <span className={`font-display font-extrabold tracking-tight gradient-text-alive ${textSizes[size]}`}>
+            <span className={`font-display font-extrabold text-primary ${textSizes[size]}`}>
               ARC
             </span>
             <span className="font-display font-bold text-xs px-1.5 py-0.5 rounded-md bg-accent/10 text-accent border border-accent/20">
               Community
             </span>
           </div>
-          <span className="text-[10px] font-semibold text-text-secondary tracking-wide">
+          <span className="text-[10px] font-semibold text-text-secondary">
             مجتمع ARC التكنولوجي
           </span>
         </div>
