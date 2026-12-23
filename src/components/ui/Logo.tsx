@@ -66,26 +66,14 @@ export function NabdMark({
       <rect width="40" height="40" rx="12" style={{ fill: tile }} />
       <path
         d={PULSE_PATH}
+        className={animate ? "nabd-draw" : undefined}
+        pathLength={animate ? 1 : undefined}
         fill="none"
         style={{ stroke: line }}
         strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {animate && (
-        /* Draws a short gap in the tile colour along the line, so the signal
-           reads as travelling. Slightly wider than the line so the cut is clean. */
-        <path
-          d={PULSE_PATH}
-          className="nabd-trace"
-          pathLength={1}
-          fill="none"
-          style={{ stroke: tile }}
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
     </svg>
   );
 }

@@ -524,16 +524,17 @@ img {
   animation: nabd-mark-beat var(--nabd-beat) var(--nabd-beat-ease) infinite;
 }
 
-@keyframes nabd-trace {
-  0%   { stroke-dashoffset: 1.2; }
-  20%  { stroke-dashoffset: -1; }
-  100% { stroke-dashoffset: -1; }
+@keyframes nabd-line-draw {
+  0%   { stroke-dashoffset: 1; }
+  14%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
 }
-.nabd-trace {
-  /* Parked before the start of the path, so a still mark shows a whole line. */
-  stroke-dashoffset: 1.2;
-  stroke-dasharray: 0.22 1.5;
-  animation: nabd-trace var(--nabd-beat) linear infinite;
+.nabd-draw {
+  /* pathLength="1" on the path, so 1 is the whole line: it draws itself
+     over the first part of the beat, then rests fully drawn. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: nabd-line-draw var(--nabd-beat) var(--nabd-beat-ease) infinite;
 }
 
 /* Soft pulse of light behind a primary action or the assistant orb.
